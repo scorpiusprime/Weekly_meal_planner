@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weekly Meal Planner</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🍽️ Weekly Meal Planner</h1>
+            <p class="subtitle">Personalized meal planning with macro calculations</p>
+        </header>
+
+        <!-- Login/Username Check Screen -->
+        <div id="login-screen" class="screen active">
+            <div class="card">
+                <h2>Enter Your Username</h2>
+                <form id="username-form">
+                    <div class="form-group">
+                        <input type="text" id="username-input" placeholder="Enter username" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Continue</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- New User Form Screen -->
+        <div id="new-user-screen" class="screen">
+            <div class="card">
+                <h2>Create Your Profile</h2>
+                <form id="new-user-form">
+                    <div class="form-group">
+                        <label for="name-input">Name</label>
+                        <input type="text" id="name-input" placeholder="Enter your name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="weight-input">Weight (kg)</label>
+                        <input type="number" id="weight-input" placeholder="e.g., 70" step="0.1" min="1" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="height-input">Height (cm)</label>
+                        <input type="number" id="height-input" placeholder="e.g., 175" step="0.1" min="1" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="age-input">Age</label>
+                        <input type="number" id="age-input" placeholder="e.g., 30" min="1" max="120" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="gender-select">Gender</label>
+                        <select id="gender-select" required>
+                            <option value="M">Male</option>
+                            <option value="F">Female</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="activity-select">Activity Level</label>
+                        <select id="activity-select" required>
+                            <option value="Sedentary">Sedentary (Little to no exercise)</option>
+                            <option value="Lightly Active">Lightly Active (Light exercise 1-3 days/week)</option>
+                            <option value="Moderately Active" selected>Moderately Active (Moderate exercise 3-5 days/week)</option>
+                            <option value="Very Active">Very Active (Hard exercise 6-7 days/week)</option>
+                            <option value="Super Active">Super Active (Very hard exercise, physical job)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="fitness-select">Fitness Goal</label>
+                        <select id="fitness-select" required>
+                            <option value="Muscle Gain (Bulk)" selected>Muscle Gain (Bulk) (+400 kcal/day)</option>
+                            <option value="Fat Loss (Cut)">Fat Loss (Cut) (-500 kcal/day)</option>
+                            <option value="Maintenance">Maintenance (0 kcal adjustment)</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Create Profile</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Loading Screen -->
+        <div id="loading-screen" class="screen">
+            <div class="card">
+                <div class="loading-spinner"></div>
+                <p id="loading-message">Processing...</p>
+            </div>
+        </div>
+
+        <!-- Grocery List Generation Screen -->
+        <div id="grocery-screen" class="screen">
+            <div class="card">
+                <h2>Generate Grocery List</h2>
+                <p>Your profile has been created! Now let's generate your personalized grocery list.</p>
+                <p class="info-text">This may take 2-5 minutes as it uses AI to generate your grocery list.</p>
+                <button id="generate-grocery-btn" class="btn btn-primary">Generate Grocery List</button>
+            </div>
+        </div>
+
+        <!-- Meal Plan Display Screen -->
+        <div id="meal-plan-screen" class="screen">
+            <div class="card">
+                <h2>Your Weekly Meal Plan</h2>
+                
+                <!-- Weekly Macro Summary -->
+                <div id="macro-summary" class="macro-summary"></div>
+
+                <!-- Weekly Meal Plan -->
+                <div id="meal-plan-content" class="meal-plan-content"></div>
+
+                <!-- Ingredient Usage Summary -->
+                <div id="ingredient-summary" class="ingredient-summary"></div>
+
+                <button id="back-btn" class="btn btn-secondary">Back to Start</button>
+            </div>
+        </div>
+
+        <!-- Error Screen -->
+        <div id="error-screen" class="screen">
+            <div class="card error-card">
+                <h2>Error</h2>
+                <p id="error-message"></p>
+                <button id="error-back-btn" class="btn btn-secondary">Go Back</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="ui.js"></script>
+</body>
+</html>
+

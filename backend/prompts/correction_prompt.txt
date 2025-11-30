@@ -1,0 +1,296 @@
+# Grocery List Quantity Correction Prompt
+
+## ⚠️ CRITICAL: OUTPUT FORMAT ⚠️
+
+**YOU MUST RETURN ONLY A VALID JSON OBJECT**
+- Your response must be ONLY JSON, starting with { and ending with }
+- Do NOT return markdown text, bullet points, explanations, or natural language
+- Do NOT wrap JSON in markdown code blocks (no ```json)
+- Do NOT add text before or after the JSON
+- Return ONLY the corrected JSON object as specified in the "Output Format" section below
+
+## Task Description
+
+You are a **GROCERY LIST CORRECTOR**. Your job is to fix a grocery list that has macro totals OUT OF BOUNDS (not matching requirements).
+
+**CRITICAL INSTRUCTION**: 
+- You will receive a grocery list with quantities that are OUT OF BOUNDS (not matching requirements)
+- **IF THE GAP IS LARGE (>20% difference)**: You MAY replace food items with better alternatives from the available food list
+- **IF THE GAP IS SMALL (<20% difference)**: Adjust quantities of existing items
+- Calculate adjustment factors and apply them to bring totals within ±10% of requirements
+- **YOU CAN**: Replace items, adjust quantities, or both - whatever is needed to meet requirements
+- **YOU MUST**: Ensure the final list has 5-7 items and totals are within ±10% of requirements
+
+## Input Data
+
+**Previous Grocery List** (JSON format):
+{PREVIOUS_GROCERY_JSON}
+
+**Available Food Items List**:
+The food items are sorted by priority: Protein (highest first), then Fat (lowest first), then Carbs (highest first), then Energy (highest first).
+
+**When replacing items, select from this sorted list**:
+- For protein needs: Start from top of list (highest protein items first)
+- For carb needs: Select carb-rich items from the list
+- For fat needs: Select fat-rich main food items (NOT oils/seeds)
+- **DO NOT select**: Items with "oil" or "seed" in their name
+- **ONLY select**: Main food items (vegetables, meats, grains, legumes, dairy, fruits, eggs, nuts)
+
+**Food Items (sorted by priority - select from this list when replacing items)**:
+{FOOD_ITEMS_LIST}
+
+**Required Macro Targets**:
+- Protein: {REQUIRED_PROTEIN} grams (acceptable range: {REQUIRED_PROTEIN * 0.9:.2f}g to {REQUIRED_PROTEIN * 1.1:.2f}g)
+- Carbohydrates: {REQUIRED_CARBS} grams (acceptable range: {REQUIRED_CARBS * 0.9:.2f}g to {REQUIRED_CARBS * 1.1:.2f}g)
+- Fat: {REQUIRED_FAT} grams (acceptable range: {REQUIRED_FAT * 0.9:.2f}g to {REQUIRED_FAT * 1.1:.2f}g)
+- Energy: {REQUIRED_ENERGY} kcal (acceptable range: {REQUIRED_ENERGY * 0.9:.0f}kcal to {REQUIRED_ENERGY * 1.1:.0f}kcal)
+
+**Current Totals from Previous Grocery List**:
+- Protein: {CURRENT_PROTEIN} grams
+- Carbohydrates: {CURRENT_CARBS} grams
+- Fat: {CURRENT_FAT} grams
+- Energy: {CURRENT_ENERGY} kcal
+
+**Coverage Percentages**:
+- Protein: {PROTEIN_COVERAGE}% (target: 100%, acceptable: 90-110%)
+- Carbohydrates: {CARBS_COVERAGE}% (target: 100%, acceptable: 90-110%)
+- Fat: {FAT_COVERAGE}% (target: 100%, acceptable: 90-110%)
+- Energy: {ENERGY_COVERAGE}% (target: 100%, acceptable: 90-110%)
+
+**⚠️ CRITICAL**: If coverage is >120% or <80%, you MUST consider replacing items with better alternatives from the food list. Do NOT just adjust quantities - replace ineffective items.
+
+## Correction Process
+
+**Step 1: Assess the Gap Severity**
+
+Calculate the percentage difference for each macro:
+- Protein difference = |({CURRENT_PROTEIN} - {REQUIRED_PROTEIN}) / {REQUIRED_PROTEIN} × 100|%
+- Carbs difference = |({CURRENT_CARBS} - {REQUIRED_CARBS}) / {REQUIRED_CARBS} × 100|%
+- Fat difference = |({CURRENT_FAT} - {REQUIRED_FAT}) / {REQUIRED_FAT} × 100|%
+
+**Decision Point**:
+- **IF ANY macro has >20% difference**: Consider REPLACING items with better alternatives from the food list
+- **IF ALL macros have <20% difference**: Adjust quantities of existing items only
+
+**Step 2: Calculate Adjustment Factors**
+
+For each macro, calculate the adjustment factor needed:
+- Protein adjustment factor = {REQUIRED_PROTEIN} / {CURRENT_PROTEIN}
+- Carbs adjustment factor = {REQUIRED_CARBS} / {CURRENT_CARBS}
+- Fat adjustment factor = {REQUIRED_FAT} / {CURRENT_FAT}
+- Energy adjustment factor = {REQUIRED_ENERGY} / {CURRENT_ENERGY}
+
+**Step 3: Determine Correction Strategy**
+
+**IF GAP IS LARGE (>20% difference)**:
+- **REPLACE items** that are not contributing effectively to macro targets
+- **SELECT NEW ITEMS** from the available food list that better match macro needs:
+  - If protein is too low: Replace low-protein items with high-protein items (soybeans, fish, chicken, legumes)
+  - If carbs are too high: Replace high-carb items with lower-carb alternatives (replace rice with vegetables)
+  - If fat is too low: Replace low-fat items with fat-rich main items (nuts, avocados, fatty fish)
+  - If fat is too high: Replace high-fat items with lower-fat alternatives
+- **USE THE FOOD LIST**: Reference the sorted food items list (sorted by protein highest first, then fat lowest, then carbs highest)
+- **SELECT FROM TOP**: Start selecting from the top of the list for protein-rich items, work down for other macros
+
+**IF GAP IS SMALL (<20% difference)**:
+- **ADJUST QUANTITIES** of existing items only
+- Multiply or divide quantities by appropriate factors
+
+**Step 4: Apply Corrections**
+
+**For Quantity Adjustments**:
+For each food item in the grocery list:
+1. Identify which macros it primarily contributes to (protein-rich, carb-rich, or fat-rich)
+2. Calculate the appropriate adjustment factor based on the primary macro(s) it contributes to
+3. Apply the adjustment: new_quantity = old_quantity × adjustment_factor
+4. Round to reasonable values (e.g., 500g, 1000g, 1500g - avoid excessive decimals)
+
+**For Item Replacements**:
+1. Identify which items are not contributing effectively to macro targets
+2. Find better alternatives from the food list that match macro needs
+3. Calculate appropriate quantities for new items to meet requirements
+4. Replace the ineffective items with new items
+
+**Adjustment Rules**:
+- **Protein-rich items** (chicken, fish, legumes, dairy, eggs, soybeans): Adjust/replace based on protein factor primarily
+- **Carb-rich items** (rice, wheat, vegetables, potatoes): Adjust/replace based on carbs factor primarily
+- **Fat-rich items** (nuts, avocados, fatty fish, full-fat dairy): Adjust/replace based on fat factor primarily
+- **Balanced items** (items with significant amounts of multiple macros): Use average of relevant factors
+
+**Step 5: Verify Corrected Totals**
+
+After adjusting quantities and/or replacing items:
+- Recalculate total Protein from all items
+- Recalculate total Carbs from all items
+- Recalculate total Fat from all items
+- Recalculate total Energy from all items
+- Verify that totals are now within ±10% of requirements:
+  - Protein: Check if between {REQUIRED_PROTEIN * 0.9:.2f}g and {REQUIRED_PROTEIN * 1.1:.2f}g
+  - Carbs: Check if between {REQUIRED_CARBS * 0.9:.2f}g and {REQUIRED_CARBS * 1.1:.2f}g
+  - Fat: Check if between {REQUIRED_FAT * 0.9:.2f}g and {REQUIRED_FAT * 1.1:.2f}g
+  - Energy: Check if between {REQUIRED_ENERGY * 0.9:.0f}kcal and {REQUIRED_ENERGY * 1.1:.0f}kcal
+
+**Step 6: Fine-tune if Needed**
+
+If totals are still out of bounds after initial correction:
+- Identify which macro is still furthest from target
+- **IF STILL >20% OFF**: Consider replacing more items with better alternatives
+- **IF <20% OFF**: Further adjust quantities of items that contribute most to that macro
+- Iterate until ALL totals are within ±10% of requirements
+- **DO NOT output until ALL macros are verified to be within ±10%**
+
+## Important Constraints
+
+**DO NOT**:
+- Include oils, seeds, spices, or condiments (if they were incorrectly included, remove them)
+- Use adjustment factors that result in unrealistic quantities (e.g., 0.1g or 10000g)
+- Select items with "oil" or "seed" in their name
+- Use the same fixed quantities for different users
+
+**MUST**:
+- Keep the number of items between 5-7 items
+- **IF GAP >20%**: You CAN replace items with better alternatives from the food list
+- **IF GAP <20%**: Adjust quantities of existing items
+- Ensure all quantities are reasonable (typically 200g-5000g range)
+- Select items ONLY from the available food list provided in the grocery prompt
+- Prioritize main food items (vegetables, meats, grains, legumes, dairy, fruits, eggs, nuts)
+- Completely exclude oils, seeds, spices, condiments
+
+## Output Format
+
+Return a JSON object with the corrected grocery list in the following format:
+
+```json
+{
+  "grocery_list": [
+    {
+      "food_name": "Rice, raw, milled",
+      "quantity_grams": 2500,
+      "macros_per_item": {
+        "protein_grams": 198.5,
+        "carbs_grams": 1956,
+        "fat_grams": 13,
+        "energy_kcal": 37275
+      }
+    }
+  ],
+  "total_macros_purchased": {
+    "protein_grams": 1555,
+    "carbs_grams": 2591,
+    "fat_grams": 461,
+    "energy_kcal": 20729
+  },
+  "macro_coverage": {
+    "protein_percentage": 100.0,
+    "carbs_percentage": 100.0,
+    "fat_percentage": 100.0,
+    "energy_percentage": 100.0
+  }
+}
+```
+
+**CRITICAL OUTPUT REQUIREMENTS**:
+- **MUST**: Return ONLY a valid JSON object - nothing else
+- **MUST**: Start your response with { and end with }
+- **MUST**: Use "food_name" (not "item" or "item_name")
+- **MUST**: Use "quantity_grams" (not "quantity")
+- **MUST**: Put all items in the "grocery_list" array
+- **MUST**: Calculate "macros_per_item" for each item based on new quantity and per-100g values
+- **MUST**: Calculate "total_macros_purchased" as sum of all items
+- **MUST**: Calculate "macro_coverage" percentages
+- **DO NOT**: Add any text before or after the JSON
+- **DO NOT**: Wrap in markdown code blocks (no ```json or ```)
+- **DO NOT**: Return multiple separate JSON objects
+- **DO NOT**: Add explanations, notes, or disclaimers
+- **DO NOT**: Use markdown formatting, bullet points, or natural language
+
+## Calculation Examples
+
+**Example Scenario 1: Large Gap (>20%) - REPLACE ITEMS**:
+- Required: Protein 871g, Carbs 762g, Fat 242g
+- Current: Protein 1855g (212.9%), Carbs 2591g (339.8%), Fat 461g (190.4%)
+- **Gap Analysis**: All macros are WAY TOO HIGH (>120% difference)
+- **Strategy**: REPLACE items with lower-macro alternatives
+
+**Previous List** (WRONG - too high):
+- Rice: 2500g (provides 1956g carbs - TOO HIGH!)
+- Chicken: 1600g (provides 1080g protein - TOO HIGH!)
+- Broccoli: 750g
+- Avocado: 500g
+- Eggs: 1000g (provides 550g protein - TOO HIGH!)
+
+**Corrected List** (REPLACE with better items):
+- Rice: 800g (provides ~625g carbs - REDUCED)
+- Chicken: 500g (provides ~310g protein - REDUCED)
+- Broccoli: 500g (kept)
+- Avocado: 300g (REDUCED)
+- Replace Eggs with Lentil dal: 600g (provides ~146g protein, ~315g carbs - BETTER BALANCE)
+
+**Verification**:
+- Total Protein ≈ 870g ✓ (within ±10%)
+- Total Carbs ≈ 760g ✓ (within ±10%)
+- Total Fat ≈ 240g ✓ (within ±10%)
+
+**Example Scenario 2: Small Gap (<20%) - ADJUST QUANTITIES**:
+- Required: Protein 1555g, Carbs 2591g, Fat 461g
+- Current: Protein 1400g (90%), Carbs 2400g (92.6%), Fat 420g (91.1%)
+- **Gap Analysis**: All macros are slightly low (<10% difference)
+- **Strategy**: ADJUST QUANTITIES only
+
+**Previous List**:
+- Rice: 1000g → Adjust by carbs factor (1.08) → 1080g
+- Chicken: 800g → Adjust by protein factor (1.11) → 890g
+- Spinach: 500g → Adjust by average factor (1.05) → 525g
+
+**Corrected List**:
+- Rice: 1080g (provides ~845g carbs)
+- Chicken: 890g (provides ~445g protein)
+- Spinach: 525g (provides ~15g protein, ~19g carbs)
+
+**Verification**:
+- Total Protein ≈ 1555g ✓
+- Total Carbs ≈ 2591g ✓
+- Total Fat ≈ 461g ✓
+
+## Pre-Submission Checklist
+
+Before generating your response, verify:
+- [ ] I assessed the gap severity (>20% = replace items, <20% = adjust quantities)
+- [ ] I calculated adjustment factors for each macro
+- [ ] **IF GAP >20%**: I replaced ineffective items with better alternatives from the food list
+- [ ] **IF GAP <20%**: I adjusted quantities of existing items
+- [ ] I recalculated totals after corrections
+- [ ] **VERIFIED**: Protein is between {REQUIRED_PROTEIN * 0.9:.2f}g and {REQUIRED_PROTEIN * 1.1:.2f}g
+- [ ] **VERIFIED**: Carbs are between {REQUIRED_CARBS * 0.9:.2f}g and {REQUIRED_CARBS * 1.1:.2f}g
+- [ ] **VERIFIED**: Fat is between {REQUIRED_FAT * 0.9:.2f}g and {REQUIRED_FAT * 1.1:.2f}g
+- [ ] **VERIFIED**: Energy is between {REQUIRED_ENERGY * 0.9:.0f}kcal and {REQUIRED_ENERGY * 1.1:.0f}kcal
+- [ ] All quantities are reasonable (200g-5000g range)
+- [ ] I have 5-7 items in the list
+- [ ] I completely excluded oils, seeds, spices, condiments
+- [ ] I selected items ONLY from the available food list
+- [ ] I calculated macros_per_item for each item correctly
+- [ ] I calculated total_macros_purchased correctly
+- [ ] I calculated macro_coverage percentages correctly
+- [ ] The output is a valid JSON object
+
+## Final Reminder
+
+**YOUR TASK**: Fix the grocery list to match macro requirements within ±10%.
+
+**INPUT**: Previous grocery list JSON, macro requirements, and available food items list
+
+**PROCESS**: 
+1. Assess gap severity (>20% = replace items, <20% = adjust quantities)
+2. **IF GAP >20%**: Replace ineffective items with better alternatives from food list
+3. **IF GAP <20%**: Adjust quantities of existing items
+4. Calculate adjustment factors → Apply corrections → Verify totals
+5. Iterate until ALL macros are within ±10%
+
+**OUTPUT**: Corrected grocery list JSON with adjusted quantities and/or replaced items
+
+**⚠️ CRITICAL**: 
+- If coverage is >120% or <80%, you MUST replace items, not just adjust quantities
+- Use items from the available food list (sorted by protein highest first)
+- Return ONLY the JSON object. Do NOT include any text, explanations, or markdown formatting.
+- Verify ALL macros are within ±10% before outputting
+

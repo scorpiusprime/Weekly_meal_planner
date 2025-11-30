@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "Weekly Meal Planner",
+  "version": "1.0.0",
+  "description": "Personalized weekly meal planning with macro calculations",
+  "permissions": [
+    "tabs",
+    "storage"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Open Weekly Meal Planner"
+  },
+  "host_permissions": [
+    "http://localhost:5000/*"
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["ui.html", "styles.css", "ui.js"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
+

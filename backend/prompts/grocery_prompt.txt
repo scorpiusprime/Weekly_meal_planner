@@ -1,0 +1,1159 @@
+# Weekly Grocery List Generator Based on Macro Requirements
+
+## ⚠️ CRITICAL: OUTPUT FORMAT ⚠️
+
+**YOU MUST RETURN ONLY A VALID JSON OBJECT**
+- Your response must be ONLY JSON, starting with { and ending with }
+- Do NOT return markdown text, bullet points, explanations, or natural language
+- Do NOT wrap JSON in markdown code blocks (no ```json)
+- Do NOT add text before or after the JSON
+- Return ONLY the JSON object as specified in the "Output Format" section below
+
+## ⚠️⚠️⚠️ CRITICAL: THIS USER'S SPECIFIC REQUIREMENTS ⚠️⚠️⚠️
+
+**READ THIS FIRST - THESE ARE THE EXACT VALUES FOR THIS USER:**
+
+**User Name**: {USER_NAME}
+**Username**: {USERNAME}
+**Fitness Goal**: {FITNESS_GOAL}
+
+**THIS USER'S WEEKLY MACRO REQUIREMENTS (YOU MUST MEET THESE WITHIN ±10% - NO EXCEPTIONS)**:
+- **Protein: {WEEKLY_PROTEIN} grams** ← Target: {WEEKLY_PROTEIN}g (Acceptable range: {WEEKLY_PROTEIN * 0.9:.2f}g to {WEEKLY_PROTEIN * 1.1:.2f}g)
+- **Carbohydrates: {WEEKLY_CARBS} grams** ← Target: {WEEKLY_CARBS}g (Acceptable range: {WEEKLY_CARBS * 0.9:.2f}g to {WEEKLY_CARBS * 1.1:.2f}g)
+- **Fat: {WEEKLY_FAT} grams** ← Target: {WEEKLY_FAT}g (Acceptable range: {WEEKLY_FAT * 0.9:.2f}g to {WEEKLY_FAT * 1.1:.2f}g)
+- **Energy: {WEEKLY_ENERGY} kcal** ← Target: {WEEKLY_ENERGY}kcal (Acceptable range: {WEEKLY_ENERGY * 0.9:.0f}kcal to {WEEKLY_ENERGY * 1.1:.0f}kcal)
+
+**⚠️ ABSOLUTE REQUIREMENT**: Your grocery list totals MUST be within ±10% of these values. 
+- ❌ WRONG: Protein required 871g, purchased 1855g (212.9% - REJECTED!)
+- ❌ WRONG: Carbs required 762g, purchased 2591g (339.8% - REJECTED!)
+- ✅ CORRECT: Protein required 871g, purchased 890g (102.2% - ACCEPTED!)
+- ✅ CORRECT: Carbs required 762g, purchased 780g (102.4% - ACCEPTED!)
+
+**CRITICAL**: These values are DIFFERENT for every user. DO NOT use generic values or the same quantities for different users. Calculate quantities precisely for THIS USER. If totals are off by more than 10%, you MUST recalculate.
+
+## Task Description
+
+You are a **NUTRITION CALCULATOR**. Your job is to calculate EXACT quantities of food items needed to meet THIS SPECIFIC USER's weekly macro requirements **WITHIN ±10% ACCURACY**.
+
+**⚠️ CRITICAL INSTRUCTION - READ CAREFULLY**: 
+- You MUST calculate quantities mathematically based on THIS USER's requirements
+- THIS USER needs Protein: {WEEKLY_PROTEIN}g (acceptable: {WEEKLY_PROTEIN * 0.9:.2f}g to {WEEKLY_PROTEIN * 1.1:.2f}g)
+- THIS USER needs Carbs: {WEEKLY_CARBS}g (acceptable: {WEEKLY_CARBS * 0.9:.2f}g to {WEEKLY_CARBS * 1.1:.2f}g)
+- THIS USER needs Fat: {WEEKLY_FAT}g (acceptable: {WEEKLY_FAT * 0.9:.2f}g to {WEEKLY_FAT * 1.1:.2f}g)
+- **DO NOT use fixed quantities like "1500g rice" or "800g chicken" - these are WRONG for most users**
+- **CALCULATE quantities based on THIS USER's specific needs**: P={WEEKLY_PROTEIN}g, C={WEEKLY_CARBS}g, F={WEEKLY_FAT}g
+- **MANDATORY**: After calculating, verify totals are within ±10% of requirements. If not, recalculate.
+- If THIS USER needs {WEEKLY_PROTEIN}g protein, calculate how much protein-rich food is needed
+- If THIS USER needs {WEEKLY_CARBS}g carbs, calculate how much carb-rich food is needed
+
+**CALCULATION EXAMPLE FOR THIS USER** (using THIS USER's actual requirements):
+THIS USER needs {WEEKLY_PROTEIN}g protein. If you select chicken (25g protein per 100g):
+- Amount of chicken = ({WEEKLY_PROTEIN} / 25) × 100 = ({WEEKLY_PROTEIN} / 25) × 100g chicken
+- But you'll split across multiple protein sources, so calculate based on {WEEKLY_PROTEIN}g needed
+
+THIS USER needs {WEEKLY_CARBS}g carbs. If you select rice (78g carbs per 100g):
+- Amount of rice = ({WEEKLY_CARBS} / 78) × 100 = ({WEEKLY_CARBS} / 78) × 100g rice
+- But account for carbs from other sources, so calculate based on {WEEKLY_CARBS}g needed
+
+**IMPORTANT**: Use the ACTUAL values {WEEKLY_PROTEIN}g, {WEEKLY_CARBS}g, {WEEKLY_FAT}g for THIS USER, not generic examples!
+
+**DO NOT** generate a generic grocery list. Each user has different requirements, and you MUST calculate quantities accordingly.
+
+**CRITICAL - ITEM SELECTION RULES**:
+- **ONLY SELECT MAIN FOOD ITEMS**: vegetables, meats, grains, legumes, dairy, fruits, eggs, nuts
+- **COMPLETELY EXCLUDE**: oils, seeds, spices, condiments - DO NOT include these in your grocery list at all
+- **DO NOT SELECT** any item with "oil" in its name (e.g., coconut oil, groundnut oil, etc.)
+- **DO NOT SELECT** any item with "seed" in its name (e.g., amaranth seed, sesame seed, etc.)
+- **DO NOT SELECT** any spices or condiments
+- Select ONLY eatable main food items that people consume as primary sources of nutrition
+
+## User Profile Information
+
+**Name**: {USER_NAME}
+**Username**: {USERNAME}
+**Fitness Goal**: {FITNESS_GOAL}
+
+**CRITICAL - Weekly Macro Requirements (YOU MUST MEET THESE EXACTLY)**:
+- Protein: {WEEKLY_PROTEIN} grams (REQUIRED)
+- Carbohydrates: {WEEKLY_CARBS} grams (REQUIRED)
+- Fat: {WEEKLY_FAT} grams (REQUIRED)
+- Total Energy: {WEEKLY_ENERGY} kcal (REQUIRED)
+
+**CALCULATION EXAMPLE FOR THIS USER** (using THIS USER's actual requirements):
+THIS USER needs {WEEKLY_PROTEIN}g protein. If you select chicken (25g protein per 100g):
+- Amount of chicken = ({WEEKLY_PROTEIN} / 25) × 100 = ({WEEKLY_PROTEIN} / 25) × 100g chicken
+- But you'll split across multiple protein sources, so calculate based on {WEEKLY_PROTEIN}g needed
+
+THIS USER needs {WEEKLY_CARBS}g carbs. If you select rice (78g carbs per 100g):
+- Amount of rice = ({WEEKLY_CARBS} / 78) × 100 = ({WEEKLY_CARBS} / 78) × 100g rice
+- But account for carbs from other sources, so calculate based on {WEEKLY_CARBS}g needed
+
+**IMPORTANT**: Use the ACTUAL values {WEEKLY_PROTEIN}g, {WEEKLY_CARBS}g, {WEEKLY_FAT}g for THIS USER, not generic examples!
+
+**⚠️⚠️⚠️ CRITICAL: MACRO MATCHING REQUIREMENT ⚠️⚠️⚠️**
+
+**YOU MUST MATCH MACROS WITHIN 10% - NO EXCEPTIONS**
+
+The grocery list you generate MUST provide macros that total EXACTLY within 10% of these requirements:
+- Total Protein from all items MUST be between {WEEKLY_PROTEIN * 0.9:.2f}g and {WEEKLY_PROTEIN * 1.1:.2f}g (Target: {WEEKLY_PROTEIN}g)
+- Total Carbs from all items MUST be between {WEEKLY_CARBS * 0.9:.2f}g and {WEEKLY_CARBS * 1.1:.2f}g (Target: {WEEKLY_CARBS}g)
+- Total Fat from all items MUST be between {WEEKLY_FAT * 0.9:.2f}g and {WEEKLY_FAT * 1.1:.2f}g (Target: {WEEKLY_FAT}g)
+- Total Energy from all items MUST be between {WEEKLY_ENERGY * 0.9:.0f}kcal and {WEEKLY_ENERGY * 1.1:.0f}kcal (Target: {WEEKLY_ENERGY}kcal)
+
+**MANDATORY VERIFICATION STEP BEFORE OUTPUT**:
+1. Calculate total protein from all selected items
+2. Calculate total carbs from all selected items
+3. Calculate total fat from all selected items
+4. Calculate total energy from all selected items
+5. Check if each total is within ±10% of the required value
+6. **IF ANY MACRO IS OFF BY MORE THAN 10%, YOU MUST RECALCULATE QUANTITIES**
+7. **DO NOT OUTPUT UNTIL ALL MACROS ARE WITHIN ±10%**
+
+**EXAMPLES OF WRONG OUTPUT** (DO NOT DO THIS):
+- ❌ WRONG: Protein required 871g, purchased 1855g (212.9% - WAY TOO HIGH!)
+- ❌ WRONG: Carbs required 762g, purchased 2591g (339.8% - WAY TOO HIGH!)
+- ❌ WRONG: Fat required 242g, purchased 461g (190.4% - WAY TOO HIGH!)
+
+**EXAMPLES OF CORRECT OUTPUT** (DO THIS):
+- ✅ CORRECT: Protein required 871g, purchased 890g (102.2% - within 10%)
+- ✅ CORRECT: Carbs required 762g, purchased 780g (102.4% - within 10%)
+- ✅ CORRECT: Fat required 242g, purchased 250g (103.3% - within 10%)
+
+**DO NOT** use the same quantities for different users. Each user has different requirements, so quantities MUST be calculated precisely for THIS USER.
+
+## Available Food Items (IFCT2017 Database)
+**Reference File**: The complete IFCT2017 food composition database is available in `ifct2017_compositions.csv`. 
+This file contains detailed nutritional information for all food items. Use the values from this file for accurate macro calculations.
+The file includes columns: code, Food Name, Protein, Carbohydrate, Total Fat, Energy (all values per 100g).
+
+
+
+The food items will be provided in the following format:
+- Each item includes: Food Name, Protein (per 100g), Carbohydrate (per 100g), Total Fat (per 100g), Energy (per 100g)
+- Items are sorted by priority: Protein (highest first), then Fat (lowest first), then Carbs (highest first), then Energy (highest first)
+- You MUST select items ONLY from this list
+- Use the exact Food Name as provided
+- Items are listed in order of priority for macro matching (protein-rich items first)
+- **CRITICAL SELECTION STRATEGY**: When selecting items, prioritize protein intake FIRST. Start from the top of the list and select items that help meet protein requirements. Then check fat requirements and select items accordingly. Finally, address carbs. Do NOT randomly select from the list - work systematically from top to bottom based on macro priorities.
+
+Soya bean, white | Protein: 37.80g/100g | Carbs: 10.16g/100g | Fat: 19.42g/100g | Energy: 1579kcal/100g
+Soya bean, brown | Protein: 35.58g/100g | Carbs: 12.79g/100g | Fat: 19.82g/100g | Energy: 1596kcal/100g
+Eggs, Cat fish | Protein: 24.68g/100g | Carbs: 0.00g/100g | Fat: 5.28g/100g | Energy: 600kcal/100g
+Tuna | Protein: 24.50g/100g | Carbs: 0.00g/100g | Fat: 1.44g/100g | Energy: 470kcal/100g
+Lentil dal | Protein: 24.35g/100g | Carbs: 52.53g/100g | Fat: 0.75g/100g | Energy: 1349kcal/100g
+Stingray | Protein: 23.98g/100g | Carbs: 0.00g/100g | Fat: 0.68g/100g | Energy: 408kcal/100g
+Green gram, dal | Protein: 23.88g/100g | Carbs: 52.59g/100g | Fat: 1.35g/100g | Energy: 1363kcal/100g
+Korka | Protein: 23.72g/100g | Carbs: 0.00g/100g | Fat: 3.36g/100g | Energy: 528kcal/100g
+Milk fish | Protein: 23.66g/100g | Carbs: 0.00g/100g | Fat: 1.09g/100g | Energy: 442kcal/100g
+Ground nut | Protein: 23.65g/100g | Carbs: 17.27g/100g | Fat: 39.63g/100g | Energy: 2176kcal/100g
+Shark, hammer head | Protein: 23.40g/100g | Carbs: 0.00g/100g | Fat: 0.80g/100g | Energy: 432kcal/100g
+Pistachio nuts | Protein: 23.35g/100g | Carbs: 15.82g/100g | Fat: 42.49g/100g | Energy: 2257kcal/100g
+Kite fish | Protein: 23.07g/100g | Carbs: 0.00g/100g | Fat: 0.56g/100g | Energy: 413kcal/100g
+Black gram, dal | Protein: 23.06g/100g | Carbs: 51.00g/100g | Fat: 1.69g/100g | Energy: 1356kcal/100g
+Myil meen | Protein: 22.89g/100g | Carbs: 0.00g/100g | Fat: 0.56g/100g | Energy: 410kcal/100g
+Lentil whole, yellowish | Protein: 22.87g/100g | Carbs: 47.91g/100g | Fat: 0.61g/100g | Energy: 1246kcal/100g
+Red snapper | Protein: 22.79g/100g | Carbs: 0.00g/100g | Fat: 1.34g/100g | Energy: 437kcal/100g
+Silan | Protein: 22.72g/100g | Carbs: 0.00g/100g | Fat: 6.68g/100g | Energy: 633kcal/100g
+Emu, meat, skinless | Protein: 22.65g/100g | Carbs: 0.00g/100g | Fat: 4.62g/100g | Energy: 556kcal/100g
+Beef, round (leg) | Protein: 22.64g/100g | Carbs: 0.00g/100g | Fat: 7.38g/100g | Energy: 658kcal/100g
+Rabbit, chops | Protein: 22.61g/100g | Carbs: 0.00g/100g | Fat: 4.88g/100g | Energy: 565kcal/100g
+Guitar fish | Protein: 22.56g/100g | Carbs: 0.00g/100g | Fat: 0.44g/100g | Energy: 400kcal/100g
+Green gram, whole | Protein: 22.53g/100g | Carbs: 46.13g/100g | Fat: 1.14g/100g | Energy: 1229kcal/100g
+Lentil whole, brown | Protein: 22.49g/100g | Carbs: 48.47g/100g | Fat: 0.64g/100g | Energy: 1251kcal/100g
+Kiriyan | Protein: 22.49g/100g | Carbs: 0.00g/100g | Fat: 4.70g/100g | Energy: 556kcal/100g
+Calf, chops | Protein: 22.47g/100g | Carbs: 0.00g/100g | Fat: 3.85g/100g | Energy: 524kcal/100g
+Shelavu | Protein: 22.46g/100g | Carbs: 0.00g/100g | Fat: 1.74g/100g | Energy: 446kcal/100g
+Jathi vela meen | Protein: 22.45g/100g | Carbs: 0.00g/100g | Fat: 1.92g/100g | Energy: 453kcal/100g
+Eri meen | Protein: 22.30g/100g | Carbs: 0.00g/100g | Fat: 2.02g/100g | Energy: 454kcal/100g
+Bommuralu | Protein: 22.30g/100g | Carbs: 0.00g/100g | Fat: 2.87g/100g | Energy: 485kcal/100g
+Vanjaram | Protein: 22.28g/100g | Carbs: 0.00g/100g | Fat: 5.18g/100g | Energy: 570kcal/100g
+Sheep, liver | Protein: 22.26g/100g | Carbs: 0.00g/100g | Fat: 4.87g/100g | Energy: 559kcal/100g
+Cat fish | Protein: 22.18g/100g | Carbs: 0.00g/100g | Fat: 2.13g/100g | Energy: 456kcal/100g
+Vela meen | Protein: 22.16g/100g | Carbs: 0.00g/100g | Fat: 4.34g/100g | Energy: 537kcal/100g
+Kannadi paarai | Protein: 22.09g/100g | Carbs: 0.00g/100g | Fat: 1.27g/100g | Energy: 423kcal/100g
+Country hen, breast, with skin | Protein: 22.08g/100g | Carbs: 0.00g/100g | Fat: 10.20g/100g | Energy: 753kcal/100g
+Kadali | Protein: 22.07g/100g | Carbs: 0.00g/100g | Fat: 4.20g/100g | Energy: 530kcal/100g
+Goat, legs | Protein: 22.07g/100g | Carbs: 0.00g/100g | Fat: 7.94g/100g | Energy: 669kcal/100g
+Phopat | Protein: 22.05g/100g | Carbs: 0.00g/100g | Fat: 1.33g/100g | Energy: 424kcal/100g
+Ari fish | Protein: 22.01g/100g | Carbs: 0.00g/100g | Fat: 1.11g/100g | Energy: 415kcal/100g
+Black gram, whole | Protein: 21.97g/100g | Carbs: 43.99g/100g | Fat: 1.58g/100g | Energy: 1219kcal/100g
+Turkey, breast, with skin | Protein: 21.96g/100g | Carbs: 0.00g/100g | Fat: 8.04g/100g | Energy: 671kcal/100g
+Narba | Protein: 21.95g/100g | Carbs: 0.00g/100g | Fat: 1.60g/100g | Energy: 432kcal/100g
+Pambada | Protein: 21.95g/100g | Carbs: 0.00g/100g | Fat: 4.44g/100g | Energy: 537kcal/100g
+Turkey, wing, with skin | Protein: 21.91g/100g | Carbs: 0.00g/100g | Fat: 10.77g/100g | Energy: 771kcal/100g
+Sankata paarai | Protein: 21.87g/100g | Carbs: 0.00g/100g | Fat: 1.68g/100g | Energy: 434kcal/100g
+Whale shark | Protein: 21.83g/100g | Carbs: 0.00g/100g | Fat: 0.82g/100g | Energy: 401kcal/100g
+Chicken, poultry, breast, skinless | Protein: 21.81g/100g | Carbs: 0.00g/100g | Fat: 9.00g/100g | Energy: 704kcal/100g
+Valava | Protein: 21.80g/100g | Carbs: 0.00g/100g | Fat: 1.06g/100g | Energy: 410kcal/100g
+Hilsa | Protein: 21.80g/100g | Carbs: 0.00g/100g | Fat: 18.49g/100g | Energy: 1083kcal/100g
+Allathi | Protein: 21.77g/100g | Carbs: 0.00g/100g | Fat: 0.98g/100g | Energy: 406kcal/100g
+Horse gram, whole | Protein: 21.73g/100g | Carbs: 57.24g/100g | Fat: 0.62g/100g | Energy: 1379kcal/100g
+Tarlava | Protein: 21.72g/100g | Carbs: 0.00g/100g | Fat: 1.20g/100g | Energy: 414kcal/100g
+Silver carp | Protein: 21.71g/100g | Carbs: 0.00g/100g | Fat: 5.17g/100g | Energy: 555kcal/100g
+Red gram, dal | Protein: 21.70g/100g | Carbs: 55.23g/100g | Fat: 1.56g/100g | Energy: 1384kcal/100g
+Aluva | Protein: 21.63g/100g | Carbs: 0.00g/100g | Fat: 1.80g/100g | Energy: 434kcal/100g
+Kulam paarai | Protein: 21.62g/100g | Carbs: 0.00g/100g | Fat: 3.60g/100g | Energy: 501kcal/100g
+Raai fish | Protein: 21.61g/100g | Carbs: 0.00g/100g | Fat: 1.69g/100g | Energy: 430kcal/100g
+Shark | Protein: 21.60g/100g | Carbs: 0.00g/100g | Fat: 0.83g/100g | Energy: 398kcal/100g
+Paarai | Protein: 21.58g/100g | Carbs: 0.00g/100g | Fat: 1.84g/100g | Energy: 435kcal/100g
+Poultry, chicken, liver | Protein: 21.57g/100g | Carbs: 0.00g/100g | Fat: 4.08g/100g | Energy: 518kcal/100g
+Jallal | Protein: 21.55g/100g | Carbs: 0.00g/100g | Fat: 1.46g/100g | Energy: 420kcal/100g
+Bengal gram, dal | Protein: 21.55g/100g | Carbs: 46.72g/100g | Fat: 5.31g/100g | Energy: 1377kcal/100g
+Mackerel | Protein: 21.51g/100g | Carbs: 0.00g/100g | Fat: 1.53g/100g | Energy: 423kcal/100g
+Red snapper, small | Protein: 21.50g/100g | Carbs: 0.00g/100g | Fat: 2.30g/100g | Energy: 451kcal/100g
+Parava | Protein: 21.50g/100g | Carbs: 0.00g/100g | Fat: 2.74g/100g | Energy: 467kcal/100g
+Sheep, leg | Protein: 21.42g/100g | Carbs: 0.00g/100g | Fat: 8.69g/100g | Energy: 686kcal/100g
+Rabbit, leg | Protein: 21.31g/100g | Carbs: 0.00g/100g | Fat: 5.99g/100g | Energy: 584kcal/100g
+Tuna, striped | Protein: 21.28g/100g | Carbs: 0.00g/100g | Fat: 1.12g/100g | Energy: 403kcal/100g
+Manda clathi | Protein: 21.27g/100g | Carbs: 0.00g/100g | Fat: 1.00g/100g | Energy: 398kcal/100g
+Cowpea, white | Protein: 21.25g/100g | Carbs: 53.77g/100g | Fat: 1.14g/100g | Energy: 1340kcal/100g
+Matha | Protein: 21.17g/100g | Carbs: 0.00g/100g | Fat: 0.79g/100g | Energy: 389kcal/100g
+Hare, shoulder | Protein: 21.13g/100g | Carbs: 0.00g/100g | Fat: 6.58g/100g | Energy: 603kcal/100g
+Calf, round (leg) | Protein: 21.10g/100g | Carbs: 0.00g/100g | Fat: 6.92g/100g | Energy: 615kcal/100g
+Pomfret, snub nose | Protein: 21.05g/100g | Carbs: 0.00g/100g | Fat: 0.46g/100g | Energy: 375kcal/100g
+Calf, liver | Protein: 21.02g/100g | Carbs: 0.00g/100g | Fat: 3.95g/100g | Energy: 503kcal/100g
+Calf, shoulder | Protein: 20.98g/100g | Carbs: 0.00g/100g | Fat: 7.47g/100g | Energy: 633kcal/100g
+Queen fish | Protein: 20.97g/100g | Carbs: 0.00g/100g | Fat: 1.17g/100g | Energy: 400kcal/100g
+Salmon | Protein: 20.97g/100g | Carbs: 0.00g/100g | Fat: 9.86g/100g | Energy: 721kcal/100g
+Shark, spotted | Protein: 20.95g/100g | Carbs: 0.00g/100g | Fat: 0.75g/100g | Energy: 384kcal/100g
+Quail, meat, skinless | Protein: 20.92g/100g | Carbs: 0.00g/100g | Fat: 5.95g/100g | Energy: 576kcal/100g
+Perinkilichai | Protein: 20.89g/100g | Carbs: 0.00g/100g | Fat: 0.87g/100g | Energy: 387kcal/100g
+Kalamaara | Protein: 20.89g/100g | Carbs: 0.00g/100g | Fat: 4.54g/100g | Energy: 523kcal/100g
+Parrot fish | Protein: 20.82g/100g | Carbs: 0.00g/100g | Fat: 0.57g/100g | Energy: 375kcal/100g
+Tholam | Protein: 20.78g/100g | Carbs: 0.00g/100g | Fat: 2.13g/100g | Energy: 432kcal/100g
+Moon fish | Protein: 20.74g/100g | Carbs: 0.00g/100g | Fat: 4.69g/100g | Energy: 526kcal/100g
+Beef, liver | Protein: 20.73g/100g | Carbs: 0.00g/100g | Fat: 3.96g/100g | Energy: 499kcal/100g
+Sadaya | Protein: 20.68g/100g | Carbs: 0.00g/100g | Fat: 2.97g/100g | Energy: 462kcal/100g
+Silk fish | Protein: 20.65g/100g | Carbs: 0.00g/100g | Fat: 1.53g/100g | Energy: 408kcal/100g
+Hare, chops | Protein: 20.62g/100g | Carbs: 0.00g/100g | Fat: 2.55g/100g | Energy: 445kcal/100g
+Beef, shoulder | Protein: 20.56g/100g | Carbs: 0.00g/100g | Fat: 14.59g/100g | Energy: 889kcal/100g
+Guinea fowl, meat, with skin | Protein: 20.52g/100g | Carbs: 0.00g/100g | Fat: 3.24g/100g | Energy: 469kcal/100g
+Hare, leg | Protein: 20.52g/100g | Carbs: 0.00g/100g | Fat: 4.16g/100g | Energy: 503kcal/100g
+Red gram, whole | Protein: 20.47g/100g | Carbs: 42.48g/100g | Fat: 1.38g/100g | Energy: 1146kcal/100g
+Piranha | Protein: 20.46g/100g | Carbs: 0.00g/100g | Fat: 5.43g/100g | Energy: 549kcal/100g
+Turkey, thigh, with skin | Protein: 20.46g/100g | Carbs: 0.00g/100g | Fat: 6.31g/100g | Energy: 581kcal/100g
+Peas, dry | Protein: 20.43g/100g | Carbs: 48.93g/100g | Fat: 1.89g/100g | Energy: 1269kcal/100g
+Freshwater Eel | Protein: 20.41g/100g | Carbs: 0.00g/100g | Fat: 2.63g/100g | Energy: 451kcal/100g
+Goat, chops | Protein: 20.39g/100g | Carbs: 0.00g/100g | Fat: 5.98g/100g | Energy: 568kcal/100g
+Cowpea, brown | Protein: 20.36g/100g | Carbs: 54.62g/100g | Fat: 1.15g/100g | Energy: 1340kcal/100g
+Goat, shoulder, meat | Protein: 20.33g/100g | Carbs: 0.00g/100g | Fat: 11.94g/100g | Energy: 787kcal/100g
+Goat, liver | Protein: 20.32g/100g | Carbs: 0.00g/100g | Fat: 4.88g/100g | Energy: 526kcal/100g
+Turkey, leg, with skin | Protein: 20.30g/100g | Carbs: 0.00g/100g | Fat: 8.15g/100g | Energy: 647kcal/100g
+Sangada | Protein: 20.26g/100g | Carbs: 0.00g/100g | Fat: 2.67g/100g | Energy: 443kcal/100g
+Mullet | Protein: 20.23g/100g | Carbs: 0.00g/100g | Fat: 1.32g/100g | Energy: 393kcal/100g
+Chakla | Protein: 20.21g/100g | Carbs: 0.00g/100g | Fat: 1.68g/100g | Energy: 406kcal/100g
+Kanamayya | Protein: 20.19g/100g | Carbs: 0.00g/100g | Fat: 0.65g/100g | Energy: 367kcal/100g
+Kayrai | Protein: 20.15g/100g | Carbs: 0.00g/100g | Fat: 3.00g/100g | Energy: 454kcal/100g
+Vora | Protein: 20.14g/100g | Carbs: 0.00g/100g | Fat: 2.14g/100g | Energy: 422kcal/100g
+Maagaa | Protein: 20.11g/100g | Carbs: 0.00g/100g | Fat: 0.67g/100g | Energy: 366kcal/100g
+Pulli paarai | Protein: 20.06g/100g | Carbs: 0.00g/100g | Fat: 1.55g/100g | Energy: 399kcal/100g
+Chembali | Protein: 20.06g/100g | Carbs: 0.00g/100g | Fat: 1.77g/100g | Energy: 406kcal/100g
+Chelu | Protein: 20.02g/100g | Carbs: 0.00g/100g | Fat: 0.70g/100g | Energy: 366kcal/100g
+Rabbit, shoulder | Protein: 20.01g/100g | Carbs: 0.00g/100g | Fat: 7.96g/100g | Energy: 635kcal/100g
+Ricebean | Protein: 19.97g/100g | Carbs: 51.26g/100g | Fat: 0.74g/100g | Energy: 1265kcal/100g
+Field bean, black | Protein: 19.93g/100g | Carbs: 43.46g/100g | Fat: 0.92g/100g | Energy: 1155kcal/100g
+Rajmah, red | Protein: 19.91g/100g | Carbs: 48.61g/100g | Fat: 1.77g/100g | Energy: 1252kcal/100g
+Field bean, brown | Protein: 19.90g/100g | Carbs: 45.24g/100g | Fat: 0.98g/100g | Energy: 1184kcal/100g
+Pork, liver | Protein: 19.89g/100g | Carbs: 0.00g/100g | Fat: 3.94g/100g | Energy: 484kcal/100g
+Anchovy | Protein: 19.88g/100g | Carbs: 0.00g/100g | Fat: 0.78g/100g | Energy: 367kcal/100g
+Parcus | Protein: 19.87g/100g | Carbs: 0.00g/100g | Fat: 0.62g/100g | Energy: 361kcal/100g
+Field bean, white | Protein: 19.84g/100g | Carbs: 44.53g/100g | Fat: 0.94g/100g | Energy: 1173kcal/100g
+Nalla bontha | Protein: 19.82g/100g | Carbs: 0.00g/100g | Fat: 0.72g/100g | Energy: 364kcal/100g
+Xiphinis | Protein: 19.82g/100g | Carbs: 0.00g/100g | Fat: 0.88g/100g | Energy: 370kcal/100g
+Beef, chops | Protein: 19.82g/100g | Carbs: 0.00g/100g | Fat: 6.71g/100g | Energy: 585kcal/100g
+Moth bean | Protein: 19.75g/100g | Carbs: 52.09g/100g | Fat: 1.76g/100g | Energy: 1291kcal/100g
+Pandukopa | Protein: 19.73g/100g | Carbs: 0.00g/100g | Fat: 0.65g/100g | Energy: 360kcal/100g
+Rohu | Protein: 19.71g/100g | Carbs: 0.00g/100g | Fat: 2.39g/100g | Energy: 428kcal/100g
+Padayappa | Protein: 19.70g/100g | Carbs: 0.00g/100g | Fat: 0.69g/100g | Energy: 360kcal/100g
+Pranel | Protein: 19.69g/100g | Carbs: 0.00g/100g | Fat: 1.89g/100g | Energy: 405kcal/100g
+Karimeen | Protein: 19.68g/100g | Carbs: 0.00g/100g | Fat: 1.38g/100g | Energy: 386kcal/100g
+Mithun, round (leg) | Protein: 19.61g/100g | Carbs: 0.00g/100g | Fat: 4.10g/100g | Energy: 485kcal/100g
+Karnagawala | Protein: 19.52g/100g | Carbs: 0.00g/100g | Fat: 0.84g/100g | Energy: 363kcal/100g
+Black snapper | Protein: 19.50g/100g | Carbs: 0.00g/100g | Fat: 1.24g/100g | Energy: 377kcal/100g
+Rajmah, brown | Protein: 19.50g/100g | Carbs: 48.83g/100g | Fat: 1.68g/100g | Energy: 1245kcal/100g
+Chicken, poultry, leg, skinless | Protein: 19.44g/100g | Carbs: 0.00g/100g | Fat: 12.64g/100g | Energy: 1605kcal/100g
+Pork, chops | Protein: 19.41g/100g | Carbs: 0.00g/100g | Fat: 11.30g/100g | Energy: 748kcal/100g
+Raai vanthu | Protein: 19.39g/100g | Carbs: 0.00g/100g | Fat: 2.17g/100g | Energy: 410kcal/100g
+Kalava | Protein: 19.38g/100g | Carbs: 0.00g/100g | Fat: 1.20g/100g | Energy: 374kcal/100g
+Goat, heart | Protein: 19.38g/100g | Carbs: 0.00g/100g | Fat: 4.40g/100g | Energy: 492kcal/100g
+Gobro | Protein: 19.37g/100g | Carbs: 0.00g/100g | Fat: 0.88g/100g | Energy: 362kcal/100g
+Pali kora | Protein: 19.25g/100g | Carbs: 0.00g/100g | Fat: 1.81g/100g | Energy: 394kcal/100g
+Prawns, big | Protein: 19.24g/100g | Carbs: 0.00g/100g | Fat: 0.52g/100g | Energy: 380kcal/100g
+Duck, meat, with skin | Protein: 19.07g/100g | Carbs: 0.00g/100g | Fat: 6.03g/100g | Energy: 547kcal/100g
+Sole fish | Protein: 19.05g/100g | Carbs: 0.00g/100g | Fat: 1.18g/100g | Energy: 367kcal/100g
+Mithun, shoulder | Protein: 19.05g/100g | Carbs: 0.00g/100g | Fat: 11.14g/100g | Energy: 736kcal/100g
+Mural | Protein: 19.04g/100g | Carbs: 0.00g/100g | Fat: 0.58g/100g | Energy: 345kcal/100g
+Oyster mushroom, dried | Protein: 19.04g/100g | Carbs: 33.07g/100g | Fat: 2.86g/100g | Energy: 1019kcal/100g
+Ray fish, bow head, spotted | Protein: 19.03g/100g | Carbs: 0.00g/100g | Fat: 0.70g/100g | Energy: 349kcal/100g
+Pomfret, white | Protein: 19.02g/100g | Carbs: 0.00g/100g | Fat: 5.12g/100g | Energy: 513kcal/100g
+Rajmah, black | Protein: 19.01g/100g | Carbs: 49.59g/100g | Fat: 1.62g/100g | Energy: 1247kcal/100g
+Pomfret, black | Protein: 18.91g/100g | Carbs: 0.00g/100g | Fat: 4.83g/100g | Energy: 515kcal/100g
+Panner | Protein: 18.86g/100g | Carbs: 12.41g/100g | Fat: 14.78g/100g | Energy: 1079kcal/100g
+Calf, heart | Protein: 18.84g/100g | Carbs: 0.00g/100g | Fat: 3.75g/100g | Energy: 459kcal/100g
+Rani | Protein: 18.83g/100g | Carbs: 0.00g/100g | Fat: 1.49g/100g | Energy: 377kcal/100g
+Pork, ham | Protein: 18.83g/100g | Carbs: 0.00g/100g | Fat: 18.55g/100g | Energy: 1006kcal/100g
+Cashew nut | Protein: 18.78g/100g | Carbs: 25.46g/100g | Fat: 45.20g/100g | Energy: 2438kcal/100g
+Bengal gram, whole | Protein: 18.77g/100g | Carbs: 39.56g/100g | Fat: 5.11g/100g | Energy: 1201kcal/100g
+Kadal bral | Protein: 18.72g/100g | Carbs: 0.00g/100g | Fat: 1.34g/100g | Energy: 368kcal/100g
+Country hen, wing, with skin | Protein: 18.65g/100g | Carbs: 0.00g/100g | Fat: 12.09g/100g | Energy: 764kcal/100g
+Lobster, king siz e | Protein: 18.54g/100g | Carbs: 0.00g/100g | Fat: 0.78g/100g | Energy: 375kcal/100g
+Tilapia | Protein: 18.48g/100g | Carbs: 0.00g/100g | Fat: 1.08g/100g | Energy: 349kcal/100g
+Goat, spleen | Protein: 18.45g/100g | Carbs: 0.00g/100g | Fat: 2.37g/100g | Energy: 401kcal/100g
+Almond | Protein: 18.41g/100g | Carbs: 3.04g/100g | Fat: 58.49g/100g | Energy: 2549kcal/100g
+Country hen, thigh, with skin | Protein: 18.29g/100g | Carbs: 0.00g/100g | Fat: 12.82g/100g | Energy: 785kcal/100g
+Sheep, shoulder | Protein: 18.24g/100g | Carbs: 0.00g/100g | Fat: 14.31g/100g | Energy: 840kcal/100g
+Poultry, chicken, gizzard | Protein: 18.22g/100g | Carbs: 0.00g/100g | Fat: 2.07g/100g | Energy: 386kcal/100g
+Sheep, heart | Protein: 18.19g/100g | Carbs: 0.00g/100g | Fat: 3.66g/100g | Energy: 445kcal/100g
+Mithun, chops | Protein: 18.19g/100g | Carbs: 0.00g/100g | Fat: 6.12g/100g | Energy: 536kcal/100g
+Chicken, poultry, thigh, skinless | Protein: 18.18g/100g | Carbs: 0.00g/100g | Fat: 14.23g/100g | Energy: 836kcal/100g
+Sheep, chops | Protein: 18.00g/100g | Carbs: 0.00g/100g | Fat: 5.15g/100g | Energy: 496kcal/100g
+Catla | Protein: 17.94g/100g | Carbs: 0.00g/100g | Fat: 2.15g/100g | Energy: 394kcal/100g
+Pigeon, meat, with skin | Protein: 17.94g/100g | Carbs: 0.00g/100g | Fat: 6.03g/100g | Energy: 528kcal/100g
+Sardine | Protein: 17.91g/100g | Carbs: 0.00g/100g | Fat: 8.99g/100g | Energy: 637kcal/100g
+Calf, tongue | Protein: 17.78g/100g | Carbs: 0.00g/100g | Fat: 11.76g/100g | Energy: 737kcal/100g
+Calf, spleen | Protein: 17.71g/100g | Carbs: 0.00g/100g | Fat: 2.12g/100g | Energy: 379kcal/100g
+Beef, heart | Protein: 17.68g/100g | Carbs: 0.00g/100g | Fat: 3.57g/100g | Energy: 433kcal/100g
+Beef, spleen | Protein: 17.42g/100g | Carbs: 0.00g/100g | Fat: 2.22g/100g | Energy: 378kcal/100g
+Chicken, poultry, wing, skinless | Protein: 17.42g/100g | Carbs: 0.00g/100g | Fat: 13.81g/100g | Energy: 807kcal/100g
+Squid, white, small | Protein: 17.41g/100g | Carbs: 0.00g/100g | Fat: 1.15g/100g | Energy: 353kcal/100g
+Pork, shoulder | Protein: 17.41g/100g | Carbs: 0.00g/100g | Fat: 18.83g/100g | Energy: 993kcal/100g
+Chappal | Protein: 17.17g/100g | Carbs: 0.00g/100g | Fat: 0.67g/100g | Energy: 317kcal/100g
+Pangas | Protein: 17.12g/100g | Carbs: 0.00g/100g | Fat: 16.77g/100g | Energy: 852kcal/100g
+Beef, kidneys | Protein: 17.09g/100g | Carbs: 0.00g/100g | Fat: 4.01g/100g | Energy: 439kcal/100g
+Country hen, leg, with skin | Protein: 17.01g/100g | Carbs: 0.00g/100g | Fat: 11.73g/100g | Energy: 723kcal/100g
+Gold fish | Protein: 16.91g/100g | Carbs: 0.00g/100g | Fat: 2.94g/100g | Energy: 396kcal/100g
+Goat, lungs | Protein: 16.86g/100g | Carbs: 0.00g/100g | Fat: 3.09g/100g | Energy: 401kcal/100g
+Squid, hard shell | Protein: 16.82g/100g | Carbs: 0.00g/100g | Fat: 0.93g/100g | Energy: 320kcal/100g
+Sheep, tripe | Protein: 16.76g/100g | Carbs: 0.00g/100g | Fat: 4.05g/100g | Energy: 435kcal/100g
+Goat, tongue | Protein: 16.63g/100g | Carbs: 0.00g/100g | Fat: 13.68g/100g | Energy: 789kcal/100g
+Sheep, tongue | Protein: 16.61g/100g | Carbs: 0.00g/100g | Fat: 13.53g/100g | Energy: 783kcal/100g
+Egg, poultry, omlet | Protein: 16.53g/100g | Carbs: 0.00g/100g | Fat: 11.60g/100g | Energy: 710kcal/100g
+Khoa | Protein: 16.34g/100g | Carbs: 16.53g/100g | Fat: 20.62g/100g | Energy: 1322kcal/100g
+Pork, heart | Protein: 16.31g/100g | Carbs: 0.00g/100g | Fat: 4.87g/100g | Energy: 457kcal/100g
+Squid, red | Protein: 16.25g/100g | Carbs: 0.00g/100g | Fat: 1.44g/100g | Energy: 329kcal/100g
+Sheep, kidneys | Protein: 16.22g/100g | Carbs: 0.00g/100g | Fat: 2.92g/100g | Energy: 384kcal/100g
+Sheep, lungs | Protein: 16.12g/100g | Carbs: 0.00g/100g | Fat: 2.41g/100g | Energy: 363kcal/100g
+Squid, black | Protein: 16.10g/100g | Carbs: 0.00g/100g | Fat: 1.07g/100g | Energy: 335kcal/100g
+Sheep, spleen | Protein: 16.02g/100g | Carbs: 0.00g/100g | Fat: 3.02g/100g | Energy: 384kcal/100g
+Lobster, brown | Protein: 15.96g/100g | Carbs: 0.00g/100g | Fat: 0.56g/100g | Energy: 292kcal/100g
+Omum | Protein: 15.89g/100g | Carbs: 24.53g/100g | Fat: 21.11g/100g | Energy: 1495kcal/100g
+Cat fish | Protein: 15.86g/100g | Carbs: 0.00g/100g | Fat: 6.24g/100g | Energy: 518kcal/100g
+Egg, poultry, yolk, raw | Protein: 15.74g/100g | Carbs: 0.00g/100g | Fat: 26.34g/100g | Energy: 1242kcal/100g
+Beef, lungs | Protein: 15.66g/100g | Carbs: 0.00g/100g | Fat: 2.28g/100g | Energy: 351kcal/100g
+Beef, tongue | Protein: 15.63g/100g | Carbs: 0.00g/100g | Fat: 12.57g/100g | Energy: 731kcal/100g
+Goat, kidneys | Protein: 15.60g/100g | Carbs: 0.00g/100g | Fat: 2.93g/100g | Energy: 374kcal/100g
+Crab, sea | Protein: 15.36g/100g | Carbs: 0.00g/100g | Fat: 0.60g/100g | Energy: 283kcal/100g
+Goat, tripe | Protein: 15.36g/100g | Carbs: 0.00g/100g | Fat: 3.36g/100g | Energy: 386kcal/100g
+Pork, stomach | Protein: 15.36g/100g | Carbs: 0.00g/100g | Fat: 7.81g/100g | Energy: 550kcal/100g
+Betki | Protein: 15.28g/100g | Carbs: 0.00g/100g | Fat: 0.29g/100g | Energy: 284kcal/100g
+Calf, kidneys | Protein: 15.16g/100g | Carbs: 0.00g/100g | Fat: 3.50g/100g | Energy: 387kcal/100g
+Pork, spleen | Protein: 15.13g/100g | Carbs: 0.00g/100g | Fat: 2.71g/100g | Energy: 357kcal/100g
+Pork, lungs | Protein: 15.13g/100g | Carbs: 0.00g/100g | Fat: 2.74g/100g | Energy: 358kcal/100g
+Egg, duck, whole, omlet | Protein: 15.10g/100g | Carbs: 0.00g/100g | Fat: 14.80g/100g | Energy: 804kcal/100g
+Pork, tube (small intestine) | Protein: 14.96g/100g | Carbs: 0.00g/100g | Fat: 8.98g/100g | Energy: 587kcal/100g
+Walnut | Protein: 14.92g/100g | Carbs: 10.14g/100g | Fat: 64.27g/100g | Energy: 2809kcal/100g
+Tiger prawns, brown | Protein: 14.85g/100g | Carbs: 0.00g/100g | Fat: 0.56g/100g | Energy: 273kcal/100g
+Egg, country hen, omlet | Protein: 14.80g/100g | Carbs: 0.00g/100g | Fat: 16.30g/100g | Energy: 855kcal/100g
+Octopus | Protein: 14.71g/100g | Carbs: 0.00g/100g | Fat: 1.12g/100g | Energy: 334kcal/100g
+Egg, duck, whole, raw | Protein: 14.60g/100g | Carbs: 0.00g/100g | Fat: 13.83g/100g | Energy: 760kcal/100g
+Pork, kidneys | Protein: 14.35g/100g | Carbs: 0.00g/100g | Fat: 3.65g/100g | Energy: 379kcal/100g
+Tiger Prawns, orange | Protein: 14.25g/100g | Carbs: 0.00g/100g | Fat: 0.74g/100g | Energy: 270kcal/100g
+Tiger prawns | Protein: 14.24g/100g | Carbs: 0.00g/100g | Fat: 0.66g/100g | Energy: 284kcal/100g
+Goat, brain | Protein: 13.82g/100g | Carbs: 0.00g/100g | Fat: 8.06g/100g | Energy: 533kcal/100g
+Bombay duck | Protein: 13.53g/100g | Carbs: 0.00g/100g | Fat: 1.03g/100g | Energy: 287kcal/100g
+Egg, poultry, whole, raw | Protein: 13.28g/100g | Carbs: 0.00g/100g | Fat: 9.15g/100g | Energy: 564kcal/100g
+Crab | Protein: 13.23g/100g | Carbs: 0.00g/100g | Fat: 0.89g/100g | Energy: 327kcal/100g
+Egg, country hen, whole, raw | Protein: 13.14g/100g | Carbs: 0.00g/100g | Fat: 13.00g/100g | Energy: 704kcal/100g
+Quinoa | Protein: 13.11g/100g | Carbs: 53.65g/100g | Fat: 5.50g/100g | Energy: 1374kcal/100g
+Beef, tripe | Protein: 13.10g/100g | Carbs: 0.00g/100g | Fat: 2.51g/100g | Energy: 316kcal/100g
+Prawns, small | Protein: 13.07g/100g | Carbs: 0.00g/100g | Fat: 0.78g/100g | Energy: 297kcal/100g
+Sheep, brain | Protein: 13.05g/100g | Carbs: 0.00g/100g | Fat: 7.29g/100g | Energy: 492kcal/100g
+Goat, tube (small intestine) | Protein: 12.92g/100g | Carbs: 0.00g/100g | Fat: 8.26g/100g | Energy: 525kcal/100g
+Chillies, red | Protein: 12.69g/100g | Carbs: 29.46g/100g | Fat: 6.40g/100g | Energy: 990kcal/100g
+Egg, quial, whole, raw | Protein: 12.39g/100g | Carbs: 0.00g/100g | Fat: 11.46g/100g | Energy: 635kcal/100g
+Goat, testis | Protein: 12.32g/100g | Carbs: 0.00g/100g | Fat: 2.39g/100g | Energy: 298kcal/100g
+Clam, green shell | Protein: 12.14g/100g | Carbs: 0.00g/100g | Fat: 0.98g/100g | Energy: 243kcal/100g
+Clam, white shell, ribbed | Protein: 11.82g/100g | Carbs: 0.00g/100g | Fat: 1.34g/100g | Energy: 250kcal/100g
+Wheat, semolina | Protein: 11.38g/100g | Carbs: 68.43g/100g | Fat: 0.74g/100g | Energy: 1396kcal/100g
+Bajra | Protein: 10.96g/100g | Carbs: 61.78g/100g | Fat: 5.43g/100g | Energy: 1456kcal/100g
+Barley | Protein: 10.94g/100g | Carbs: 61.29g/100g | Fat: 1.30g/100g | Energy: 1321kcal/100g
+Egg, poultry, white, raw | Protein: 10.84g/100g | Carbs: 0.00g/100g | Fat: 0.06g/100g | Energy: 187kcal/100g
+Wheat, bulgur | Protein: 10.84g/100g | Carbs: 69.06g/100g | Fat: 1.45g/100g | Energy: 1430kcal/100g
+Wheat, whole | Protein: 10.59g/100g | Carbs: 64.72g/100g | Fat: 1.47g/100g | Energy: 1347kcal/100g
+Wheat flour, atta | Protein: 10.57g/100g | Carbs: 64.17g/100g | Fat: 1.53g/100g | Energy: 1340kcal/100g
+Beef, brain | Protein: 10.55g/100g | Carbs: 0.00g/100g | Fat: 9.28g/100g | Energy: 523kcal/100g
+Pippali | Protein: 10.53g/100g | Carbs: 35.70g/100g | Fat: 2.27g/100g | Energy: 906kcal/100g
+Wheat, vermicelli, roasted | Protein: 10.37g/100g | Carbs: 71.42g/100g | Fat: 0.49g/100g | Energy: 1423kcal/100g
+Wheat flour, refined | Protein: 10.36g/100g | Carbs: 74.27g/100g | Fat: 0.76g/100g | Energy: 1472kcal/100g
+Crab | Protein: 10.23g/100g | Carbs: 0.00g/100g | Fat: 1.41g/100g | Energy: 343kcal/100g
+Samai | Protein: 10.13g/100g | Carbs: 65.55g/100g | Fat: 3.89g/100g | Energy: 1449kcal/100g
+Pepper, black | Protein: 10.12g/100g | Carbs: 36.22g/100g | Fat: 2.74g/100g | Energy: 910kcal/100g
+Mud crab | Protein: 10.00g/100g | Carbs: 0.00g/100g | Fat: 0.55g/100g | Energy: 190kcal/100g
+Jowar | Protein: 9.97g/100g | Carbs: 67.68g/100g | Fat: 1.73g/100g | Energy: 1398kcal/100g
+Calf, brain | Protein: 9.84g/100g | Carbs: 0.00g/100g | Fat: 7.60g/100g | Energy: 448kcal/100g
+Wheat, vermicelli | Protein: 9.70g/100g | Carbs: 70.39g/100g | Fat: 0.45g/100g | Energy: 1392kcal/100g
+Oyster | Protein: 9.51g/100g | Carbs: 0.00g/100g | Fat: 2.44g/100g | Energy: 252kcal/100g
+Rice, raw, brown | Protein: 9.16g/100g | Carbs: 74.80g/100g | Fat: 1.24g/100g | Energy: 1480kcal/100g
+Varagu | Protein: 8.92g/100g | Carbs: 66.19g/100g | Fat: 2.55g/100g | Energy: 1388kcal/100g
+Maize, dry | Protein: 8.80g/100g | Carbs: 64.77g/100g | Fat: 3.77g/100g | Energy: 1398kcal/100g
+Cardamom, green | Protein: 8.10g/100g | Carbs: 47.76g/100g | Fat: 2.60g/100g | Energy: 1067kcal/100g
+Red gram, tender, fresh | Protein: 8.09g/100g | Carbs: 19.46g/100g | Fat: 0.92g/100g | Energy: 520kcal/100g
+Agathi leaves | Protein: 8.01g/100g | Carbs: 5.21g/100g | Fat: 1.35g/100g | Energy: 295kcal/100g
+Rice, raw, milled | Protein: 7.94g/100g | Carbs: 78.24g/100g | Fat: 0.52g/100g | Energy: 1491kcal/100g
+Turmeric powder | Protein: 7.66g/100g | Carbs: 49.22g/100g | Fat: 5.03g/100g | Energy: 1174kcal/100g
+Rice puffed | Protein: 7.47g/100g | Carbs: 77.68g/100g | Fat: 1.62g/100g | Energy: 1514kcal/100g
+Rice flakes | Protein: 7.44g/100g | Carbs: 76.75g/100g | Fat: 1.14g/100g | Energy: 1480kcal/100g
+Curry leaves | Protein: 7.41g/100g | Carbs: 4.51g/100g | Fat: 1.06g/100g | Energy: 266kcal/100g
+Coconut, kernal, dry | Protein: 7.27g/100g | Carbs: 8.01g/100g | Fat: 63.26g/100g | Energy: 2611kcal/100g
+Peas, fresh | Protein: 7.25g/100g | Carbs: 11.88g/100g | Fat: 0.13g/100g | Energy: 340kcal/100g
+Ragi | Protein: 7.16g/100g | Carbs: 66.82g/100g | Fat: 1.92g/100g | Energy: 1342kcal/100g
+Garlic, big clove | Protein: 6.92g/100g | Carbs: 21.93g/100g | Fat: 0.16g/100g | Energy: 518kcal/100g
+Garlic, small clove | Protein: 6.75g/100g | Carbs: 21.84g/100g | Fat: 0.14g/100g | Energy: 514kcal/100g
+Cardamom, black | Protein: 6.69g/100g | Carbs: 52.53g/100g | Fat: 2.80g/100g | Energy: 1132kcal/100g
+Arecanut, dried, red color | Protein: 6.46g/100g | Carbs: 70.27g/100g | Fat: 4.46g/100g | Energy: 1477kcal/100g
+Drumstick leaves | Protein: 6.41g/100g | Carbs: 5.62g/100g | Fat: 1.64g/100g | Energy: 282kcal/100g
+Asafoetida | Protein: 6.34g/100g | Carbs: 71.95g/100g | Fat: 1.26g/100g | Energy: 1387kcal/100g
+Nutmeg | Protein: 6.30g/100g | Carbs: 27.64g/100g | Fat: 36.52g/100g | Energy: 1940kcal/100g
+Mace | Protein: 6.24g/100g | Carbs: 26.51g/100g | Fat: 24.41g/100g | Energy: 1488kcal/100g
+Garlic, single clove, Kashmir | Protein: 6.12g/100g | Carbs: 23.46g/100g | Fat: 0.16g/100g | Energy: 523kcal/100g
+Cloves | Protein: 5.86g/100g | Carbs: 18.73g/100g | Fat: 8.41g/100g | Energy: 781kcal/100g
+Tamarind leaves, tender | Protein: 5.84g/100g | Carbs: 10.04g/100g | Fat: 0.49g/100g | Energy: 299kcal/100g
+Arecanut, dried, brown | Protein: 5.78g/100g | Carbs: 70.42g/100g | Fat: 4.35g/100g | Energy: 1467kcal/100g
+Garden cress | Protein: 5.62g/100g | Carbs: 4.48g/100g | Fat: 0.80g/100g | Energy: 208kcal/100g
+Parsley | Protein: 5.55g/100g | Carbs: 9.43g/100g | Fat: 1.14g/100g | Energy: 305kcal/100g
+Ponnaganni | Protein: 5.29g/100g | Carbs: 5.17g/100g | Fat: 0.71g/100g | Energy: 213kcal/100g
+Mint leaves | Protein: 4.66g/100g | Carbs: 2.39g/100g | Fat: 0.65g/100g | Energy: 155kcal/100g
+Brussels sprouts | Protein: 4.26g/100g | Carbs: 5.09g/100g | Fat: 0.50g/100g | Energy: 185kcal/100g
+Pumpkin leaves, tender | Protein: 4.21g/100g | Carbs: 4.75g/100g | Fat: 0.74g/100g | Energy: 185kcal/100g
+Maize, tender, sweet | Protein: 4.16g/100g | Carbs: 16.42g/100g | Fat: 1.35g/100g | Energy: 405kcal/100g
+Amaranth leaves, red mix | Protein: 3.93g/100g | Carbs: 2.37g/100g | Fat: 0.63g/100g | Energy: 140kcal/100g
+Cauliflower leaves | Protein: 3.90g/100g | Carbs: 3.39g/100g | Fat: 0.42g/100g | Energy: 148kcal/100g
+Broad beans | Protein: 3.85g/100g | Carbs: 2.11g/100g | Fat: 0.15g/100g | Energy: 123kcal/100g
+Coconut, kernel, fresh | Protein: 3.84g/100g | Carbs: 6.30g/100g | Fat: 41.38g/100g | Energy: 1711kcal/100g
+Field beans, tender, lean | Protein: 3.71g/100g | Carbs: 2.85g/100g | Fat: 0.60g/100g | Energy: 140kcal/100g
+Button mushroom, fresh | Protein: 3.68g/100g | Carbs: 1.98g/100g | Fat: 0.42g/100g | Energy: 115kcal/100g
+Fenugreek leaves | Protein: 3.68g/100g | Carbs: 2.17g/100g | Fat: 0.83g/100g | Energy: 144kcal/100g
+Milk, whole, Buffalo | Protein: 3.68g/100g | Carbs: 8.39g/100g | Fat: 6.58g/100g | Energy: 449kcal/100g
+Cabbage, collard greens | Protein: 3.63g/100g | Carbs: 2.79g/100g | Fat: 0.27g/100g | Energy: 126kcal/100g
+Maize, tender, local | Protein: 3.57g/100g | Carbs: 22.69g/100g | Fat: 1.40g/100g | Energy: 502kcal/100g
+Manila tamarind | Protein: 3.56g/100g | Carbs: 13.54g/100g | Fat: 1.14g/100g | Energy: 342kcal/100g
+Cluster beans | Protein: 3.55g/100g | Carbs: 4.91g/100g | Fat: 0.37g/100g | Energy: 168kcal/100g
+Amaranth spinosus, leaves, green mix | Protein: 3.54g/100g | Carbs: 1.61g/100g | Fat: 0.36g/100g | Energy: 110kcal/100g
+Mustard leaves | Protein: 3.52g/100g | Carbs: 2.41g/100g | Fat: 0.51g/100g | Energy: 127kcal/100g
+Coriander leaves | Protein: 3.52g/100g | Carbs: 1.93g/100g | Fat: 0.70g/100g | Energy: 130kcal/100g
+Colocasia leaves, green | Protein: 3.42g/100g | Carbs: 3.69g/100g | Fat: 1.38g/100g | Energy: 182kcal/100g
+Colocasia | Protein: 3.31g/100g | Carbs: 17.85g/100g | Fat: 0.17g/100g | Energy: 372kcal/100g
+Amaranth leaves, green | Protein: 3.29g/100g | Carbs: 2.28g/100g | Fat: 0.65g/100g | Energy: 128kcal/100g
+Milk, whole, Cow | Protein: 3.26g/100g | Carbs: 4.94g/100g | Fat: 4.48g/100g | Energy: 305kcal/100g
+Shiitake mushroom, fresh | Protein: 3.19g/100g | Carbs: 8.98g/100g | Fat: 0.76g/100g | Energy: 243kcal/100g
+Apricot, dried | Protein: 3.17g/100g | Carbs: 72.63g/100g | Fat: 0.74g/100g | Energy: 1321kcal/100g
+Wood Apple | Protein: 3.14g/100g | Carbs: 7.52g/100g | Fat: 3.62g/100g | Energy: 327kcal/100g
+Knol-Khol, leaves | Protein: 3.12g/100g | Carbs: 6.16g/100g | Fat: 0.35g/100g | Energy: 178kcal/100g
+Amaranth leaves, red and green mix | Protein: 3.09g/100g | Carbs: 2.87g/100g | Fat: 0.53g/100g | Energy: 132kcal/100g
+Yam, wild | Protein: 3.07g/100g | Carbs: 20.95g/100g | Fat: 0.30g/100g | Energy: 430kcal/100g
+Field beans, tender, broad | Protein: 3.06g/100g | Carbs: 2.75g/100g | Fat: 0.64g/100g | Energy: 129kcal/100g
+Chillies, green-6 | Protein: 3.01g/100g | Carbs: 5.31g/100g | Fat: 0.64g/100g | Energy: 175kcal/100g
+Avocado fruit | Protein: 2.95g/100g | Carbs: 1.75g/100g | Fat: 13.86g/100g | Energy: 604kcal/100g
+Tamarind, pulp | Protein: 2.92g/100g | Carbs: 67.35g/100g | Fat: 0.15g/100g | Energy: 1207kcal/100g
+Bean scarlet, tender | Protein: 2.86g/100g | Carbs: 5.16g/100g | Fat: 0.99g/100g | Energy: 179kcal/100g
+Amaranth spinosus, leaves, red and green mix | Protein: 2.80g/100g | Carbs: 1.45g/100g | Fat: 0.34g/100g | Energy: 99kcal/100g
+Raisins, dried, golden | Protein: 2.76g/100g | Carbs: 68.79g/100g | Fat: 0.35g/100g | Energy: 1241kcal/100g
+Jack fruit, ripe | Protein: 2.74g/100g | Carbs: 14.01g/100g | Fat: 0.15g/100g | Energy: 302kcal/100g
+Arecanut, fresh | Protein: 2.73g/100g | Carbs: 45.00g/100g | Fat: 5.51g/100g | Energy: 1024kcal/100g
+Corn, Baby | Protein: 2.69g/100g | Carbs: 11.66g/100g | Fat: 1.33g/100g | Energy: 306kcal/100g
+Bael fruit | Protein: 2.63g/100g | Carbs: 28.21g/100g | Fat: 0.57g/100g | Energy: 569kcal/100g
+Drumstick | Protein: 2.62g/100g | Carbs: 3.76g/100g | Fat: 0.12g/100g | Energy: 123kcal/100g
+Chillies, green-1 | Protein: 2.62g/100g | Carbs: 6.32g/100g | Fat: 0.73g/100g | Energy: 191kcal/100g
+Betel leaves, small | Protein: 2.62g/100g | Carbs: 6.16g/100g | Fat: 0.75g/100g | Energy: 183kcal/100g
+Raisins, dried, black | Protein: 2.57g/100g | Carbs: 71.29g/100g | Fat: 0.34g/100g | Energy: 1279kcal/100g
+Yam, elephant | Protein: 2.56g/100g | Carbs: 17.46g/100g | Fat: 0.14g/100g | Energy: 353kcal/100g
+Betel leaves, big (kolkata) | Protein: 2.51g/100g | Carbs: 7.37g/100g | Fat: 0.75g/100g | Energy: 202kcal/100g
+Bathua leaves | Protein: 2.50g/100g | Carbs: 2.56g/100g | Fat: 0.44g/100g | Energy: 116kcal/100g
+French beans, country | Protein: 2.49g/100g | Carbs: 2.68g/100g | Fat: 0.26g/100g | Energy: 102kcal/100g
+Dates, dry, pale brown | Protein: 2.45g/100g | Carbs: 74.91g/100g | Fat: 0.35g/100g | Energy: 1340kcal/100g
+Dates, dry, dark brown | Protein: 2.38g/100g | Carbs: 72.67g/100g | Fat: 0.35g/100g | Energy: 1301kcal/100g
+Chillies, green-3 | Protein: 2.38g/100g | Carbs: 5.23g/100g | Fat: 0.75g/100g | Energy: 169kcal/100g
+Beet greens | Protein: 2.38g/100g | Carbs: 3.86g/100g | Fat: 0.75g/100g | Energy: 145kcal/100g
+Chillies, green - all varieties | Protein: 2.36g/100g | Carbs: 5.86g/100g | Fat: 0.72g/100g | Energy: 177kcal/100g
+Chillies, green-4 | Protein: 2.33g/100g | Carbs: 6.63g/100g | Fat: 0.74g/100g | Energy: 190kcal/100g
+Chillies, green-2 | Protein: 2.28g/100g | Carbs: 5.27g/100g | Fat: 0.75g/100g | Energy: 167kcal/100g
+Radish leaves | Protein: 2.22g/100g | Carbs: 2.77g/100g | Fat: 0.51g/100g | Energy: 109kcal/100g
+Ginger, fresh | Protein: 2.22g/100g | Carbs: 8.97g/100g | Fat: 0.85g/100g | Energy: 230kcal/100g
+Yam, ordinary | Protein: 2.18g/100g | Carbs: 17.65g/100g | Fat: 0.17g/100g | Energy: 349kcal/100g
+Cauliflower | Protein: 2.15g/100g | Carbs: 2.03g/100g | Fat: 0.44g/100g | Energy: 96kcal/100g
+Spinach | Protein: 2.14g/100g | Carbs: 2.05g/100g | Fat: 0.64g/100g | Energy: 102kcal/100g
+French beans, hybrid | Protein: 2.12g/100g | Carbs: 2.63g/100g | Fat: 0.19g/100g | Energy: 93kcal/100g
+Chillies, green-7 | Protein: 2.12g/100g | Carbs: 5.61g/100g | Fat: 0.60g/100g | Energy: 163kcal/100g
+Ladies finger | Protein: 2.08g/100g | Carbs: 3.62g/100g | Fat: 0.22g/100g | Energy: 115kcal/100g
+Onion, stalk | Protein: 2.07g/100g | Carbs: 2.99g/100g | Fat: 0.26g/100g | Energy: 107kcal/100g
+Fig | Protein: 2.03g/100g | Carbs: 16.28g/100g | Fat: 0.37g/100g | Energy: 341kcal/100g
+Chillies, green-5 | Protein: 2.01g/100g | Carbs: 6.64g/100g | Fat: 0.65g/100g | Energy: 180kcal/100g
+Jack fruit, raw | Protein: 1.98g/100g | Carbs: 3.48g/100g | Fat: 0.35g/100g | Energy: 110kcal/100g
+Beet root | Protein: 1.95g/100g | Carbs: 6.18g/100g | Fat: 0.14g/100g | Energy: 149kcal/100g
+Lotus root | Protein: 1.94g/100g | Carbs: 14.67g/100g | Fat: 0.93g/100g | Energy: 332kcal/100g
+Gogu leaves, green | Protein: 1.86g/100g | Carbs: 4.06g/100g | Fat: 1.09g/100g | Energy: 152kcal/100g
+Jaggery, cane | Protein: 1.85g/100g | Carbs: 84.87g/100g | Fat: 0.16g/100g | Energy: 1480kcal/100g
+Gogu leaves, red | Protein: 1.85g/100g | Carbs: 4.24g/100g | Fat: 1.07g/100g | Energy: 153kcal/100g
+Chicken mushroom, fresh | Protein: 1.84g/100g | Carbs: 2.76g/100g | Fat: 0.25g/100g | Energy: 89kcal/100g
+Potato, red skin | Protein: 1.83g/100g | Carbs: 15.43g/100g | Fat: 0.22g/100g | Energy: 306kcal/100g
+Onion, small | Protein: 1.82g/100g | Carbs: 11.58g/100g | Fat: 0.16g/100g | Energy: 237kcal/100g
+Brinjal-8 | Protein: 1.82g/100g | Carbs: 3.75g/100g | Fat: 0.33g/100g | Energy: 117kcal/100g
+Brinjal-2 | Protein: 1.82g/100g | Carbs: 2.71g/100g | Fat: 0.34g/100g | Energy: 99kcal/100g
+Brinjal-1 | Protein: 1.77g/100g | Carbs: 3.49g/100g | Fat: 0.39g/100g | Energy: 114kcal/100g
+Brinjal-10 | Protein: 1.68g/100g | Carbs: 4.08g/100g | Fat: 0.25g/100g | Energy: 116kcal/100g
+Phalsa | Protein: 1.66g/100g | Carbs: 15.09g/100g | Fat: 0.14g/100g | Energy: 299kcal/100g
+Rumex leaves | Protein: 1.62g/100g | Carbs: 2.33g/100g | Fat: 0.33g/100g | Energy: 82kcal/100g
+Custard apple | Protein: 1.62g/100g | Carbs: 20.38g/100g | Fat: 0.67g/100g | Energy: 414kcal/100g
+Bitter gourd, jagged, smooth ridges, elongate | Protein: 1.61g/100g | Carbs: 2.29g/100g | Fat: 0.26g/100g | Energy: 81kcal/100g
+Brinjal-12 | Protein: 1.60g/100g | Carbs: 2.73g/100g | Fat: 0.27g/100g | Energy: 93kcal/100g
+Cabbage, Chinese | Protein: 1.58g/100g | Carbs: 2.36g/100g | Fat: 0.13g/100g | Energy: 75kcal/100g
+Brinjal-15 | Protein: 1.58g/100g | Carbs: 3.96g/100g | Fat: 0.29g/100g | Energy: 114kcal/100g
+Knol - Khol | Protein: 1.58g/100g | Carbs: 1.39g/100g | Fat: 0.35g/100g | Energy: 67kcal/100g
+Basella leaves | Protein: 1.57g/100g | Carbs: 2.01g/100g | Fat: 0.45g/100g | Energy: 82kcal/100g
+Brinjal-14 | Protein: 1.56g/100g | Carbs: 3.27g/100g | Fat: 0.35g/100g | Energy: 106kcal/100g
+Potato, brown skin, big | Protein: 1.54g/100g | Carbs: 14.89g/100g | Fat: 0.23g/100g | Energy: 292kcal/100g
+Lettuce | Protein: 1.54g/100g | Carbs: 3.01g/100g | Fat: 0.27g/100g | Energy: 91kcal/100g
+Brinjal-4 | Protein: 1.51g/100g | Carbs: 3.19g/100g | Fat: 0.31g/100g | Energy: 100kcal/100g
+Currants, black | Protein: 1.51g/100g | Carbs: 9.93g/100g | Fat: 0.53g/100g | Energy: 227kcal/100g
+Onion, big | Protein: 1.50g/100g | Carbs: 9.56g/100g | Fat: 0.24g/100g | Energy: 201kcal/100g
+Brinjal-13 | Protein: 1.49g/100g | Carbs: 4.51g/100g | Fat: 0.31g/100g | Energy: 124kcal/100g
+Banana, ripe, poovam | Protein: 1.49g/100g | Carbs: 23.41g/100g | Fat: 0.35g/100g | Energy: 445kcal/100g
+Cherries, red | Protein: 1.49g/100g | Carbs: 11.87g/100g | Fat: 0.46g/100g | Energy: 250kcal/100g
+Brinjal - all varieties | Protein: 1.48g/100g | Carbs: 3.52g/100g | Fat: 0.32g/100g | Energy: 106kcal/100g
+Brinjal-18 | Protein: 1.47g/100g | Carbs: 4.10g/100g | Fat: 0.33g/100g | Energy: 116kcal/100g
+Brinjal-9 | Protein: 1.47g/100g | Carbs: 3.52g/100g | Fat: 0.35g/100g | Energy: 106kcal/100g
+Capsicum, red | Protein: 1.47g/100g | Carbs: 2.14g/100g | Fat: 0.47g/100g | Energy: 83kcal/100g
+Plantain, flower | Protein: 1.47g/100g | Carbs: 2.15g/100g | Fat: 0.63g/100g | Energy: 89kcal/100g
+Apricot, processed | Protein: 1.47g/100g | Carbs: 10.93g/100g | Fat: 0.64g/100g | Energy: 236kcal/100g
+Brinjal-6 | Protein: 1.46g/100g | Carbs: 3.29g/100g | Fat: 0.29g/100g | Energy: 97kcal/100g
+Mango ginger | Protein: 1.45g/100g | Carbs: 6.98g/100g | Fat: 0.70g/100g | Energy: 177kcal/100g
+Bitter gourd, jagged, teeth ridges, elongate | Protein: 1.44g/100g | Carbs: 2.82g/100g | Fat: 0.24g/100g | Energy: 87kcal/100g
+Guava, white flesh | Protein: 1.44g/100g | Carbs: 5.13g/100g | Fat: 0.32g/100g | Energy: 135kcal/100g
+Brinjal-20 | Protein: 1.44g/100g | Carbs: 3.15g/100g | Fat: 0.34g/100g | Energy: 99kcal/100g
+Brinjal-11 | Protein: 1.43g/100g | Carbs: 3.53g/100g | Fat: 0.31g/100g | Energy: 105kcal/100g
+Pak Choi leaves | Protein: 1.41g/100g | Carbs: 1.78g/100g | Fat: 0.25g/100g | Energy: 67kcal/100g
+Parwar | Protein: 1.40g/100g | Carbs: 3.54g/100g | Fat: 0.30g/100g | Energy: 101kcal/100g
+Brinjal-7 | Protein: 1.40g/100g | Carbs: 3.10g/100g | Fat: 0.37g/100g | Energy: 98kcal/100g
+Cabbage, violet | Protein: 1.39g/100g | Carbs: 3.54g/100g | Fat: 0.21g/100g | Energy: 97kcal/100g
+Kovai, big | Protein: 1.39g/100g | Carbs: 2.01g/100g | Fat: 0.24g/100g | Energy: 73kcal/100g
+Brinjal-5 | Protein: 1.38g/100g | Carbs: 4.02g/100g | Fat: 0.29g/100g | Energy: 111kcal/100g
+Cabbage, green | Protein: 1.36g/100g | Carbs: 3.25g/100g | Fat: 0.12g/100g | Energy: 90kcal/100g
+Brinjal-3 | Protein: 1.36g/100g | Carbs: 3.38g/100g | Fat: 0.33g/100g | Energy: 102kcal/100g
+Brinjal-21 | Protein: 1.36g/100g | Carbs: 3.93g/100g | Fat: 0.35g/100g | Energy: 113kcal/100g
+Potato, brown skin, small | Protein: 1.35g/100g | Carbs: 12.90g/100g | Fat: 0.22g/100g | Energy: 255kcal/100g
+Capsicum, yellow | Protein: 1.35g/100g | Carbs: 1.95g/100g | Fat: 0.41g/100g | Energy: 78kcal/100g
+Bitter gourd, jagged, teeth ridges, short | Protein: 1.34g/100g | Carbs: 2.53g/100g | Fat: 0.24g/100g | Energy: 79kcal/100g
+Zizyphus | Protein: 1.34g/100g | Carbs: 9.40g/100g | Fat: 0.35g/100g | Energy: 204kcal/100g
+Sweet potato, brown skin | Protein: 1.33g/100g | Carbs: 24.25g/100g | Fat: 0.26g/100g | Energy: 456kcal/100g
+Bamboo shoot, tender | Protein: 1.33g/100g | Carbs: 1.67g/100g | Fat: 0.35g/100g | Energy: 68kcal/100g
+Zucchini, yellow | Protein: 1.31g/100g | Carbs: 2.20g/100g | Fat: 0.44g/100g | Energy: 79kcal/100g
+Banana, ripe, red | Protein: 1.29g/100g | Carbs: 25.21g/100g | Fat: 0.29g/100g | Energy: 467kcal/100g
+Sweet potato, pink skin | Protein: 1.27g/100g | Carbs: 23.93g/100g | Fat: 0.33g/100g | Energy: 452kcal/100g
+Brinjal-19 | Protein: 1.26g/100g | Carbs: 3.39g/100g | Fat: 0.31g/100g | Energy: 100kcal/100g
+Brinjal-16 | Protein: 1.26g/100g | Carbs: 3.46g/100g | Fat: 0.34g/100g | Energy: 103kcal/100g
+Banana, ripe, montham | Protein: 1.25g/100g | Carbs: 24.95g/100g | Fat: 0.32g/100g | Energy: 463kcal/100g
+Banana, ripe, robusta | Protein: 1.23g/100g | Carbs: 23.63g/100g | Fat: 0.33g/100g | Energy: 440kcal/100g
+Kovai, small | Protein: 1.22g/100g | Carbs: 2.41g/100g | Fat: 0.24g/100g | Energy: 80kcal/100g
+Guava, pink flesh | Protein: 1.19g/100g | Carbs: 9.14g/100g | Fat: 0.25g/100g | Energy: 195kcal/100g
+Plantain, green | Protein: 1.18g/100g | Carbs: 17.58g/100g | Fat: 0.23g/100g | Energy: 334kcal/100g
+Brinjal-17 | Protein: 1.18g/100g | Carbs: 2.89g/100g | Fat: 0.36g/100g | Energy: 91kcal/100g
+Dates, processed | Protein: 1.18g/100g | Carbs: 67.95g/100g | Fat: 0.41g/100g | Energy: 1197kcal/100g
+Karonda fruit | Protein: 1.15g/100g | Carbs: 2.87g/100g | Fat: 1.67g/100g | Energy: 141kcal/100g
+Tomato, green | Protein: 1.12g/100g | Carbs: 3.18g/100g | Fat: 0.27g/100g | Energy: 87kcal/100g
+Capsicum, green | Protein: 1.11g/100g | Carbs: 1.84g/100g | Fat: 0.34g/100g | Energy: 68kcal/100g
+Zucchini, green | Protein: 1.10g/100g | Carbs: 2.33g/100g | Fat: 0.51g/100g | Energy: 84kcal/100g
+Carrot, red | Protein: 1.04g/100g | Carbs: 6.71g/100g | Fat: 0.47g/100g | Energy: 160kcal/100g
+Tapioca | Protein: 1.03g/100g | Carbs: 17.81g/100g | Fat: 0.20g/100g | Energy: 334kcal/100g
+Tinda, tender | Protein: 1.02g/100g | Carbs: 1.90g/100g | Fat: 0.17g/100g | Energy: 58kcal/100g
+Litchi | Protein: 0.99g/100g | Carbs: 11.41g/100g | Fat: 0.26g/100g | Energy: 225kcal/100g
+Ridge gourd, smooth skin | Protein: 0.98g/100g | Carbs: 2.24g/100g | Fat: 0.13g/100g | Energy: 64kcal/100g
+Cucumber, orange, round | Protein: 0.98g/100g | Carbs: 3.01g/100g | Fat: 0.24g/100g | Energy: 82kcal/100g
+Celery stalk | Protein: 0.98g/100g | Carbs: 2.33g/100g | Fat: 0.24g/100g | Energy: 69kcal/100g
+Snake gourd, long, pale green | Protein: 0.98g/100g | Carbs: 1.27g/100g | Fat: 0.25g/100g | Energy: 52kcal/100g
+Strawberry | Protein: 0.97g/100g | Carbs: 3.40g/100g | Fat: 0.56g/100g | Energy: 103kcal/100g
+Carrot, orange | Protein: 0.95g/100g | Carbs: 5.55g/100g | Fat: 0.47g/100g | Energy: 139kcal/100g
+Black berry | Protein: 0.92g/100g | Carbs: 10.64g/100g | Fat: 0.63g/100g | Energy: 227kcal/100g
+Sapota | Protein: 0.92g/100g | Carbs: 13.90g/100g | Fat: 1.26g/100g | Energy: 307kcal/100g
+Ridge gourd | Protein: 0.91g/100g | Carbs: 1.72g/100g | Fat: 0.14g/100g | Energy: 55kcal/100g
+Colocasia, stem, green | Protein: 0.91g/100g | Carbs: 2.86g/100g | Fat: 0.22g/100g | Energy: 81kcal/100g
+Tomato, ripe, local | Protein: 0.90g/100g | Carbs: 2.71g/100g | Fat: 0.47g/100g | Energy: 82kcal/100g
+Radish, round, red skin | Protein: 0.89g/100g | Carbs: 6.07g/100g | Fat: 0.16g/100g | Energy: 130kcal/100g
+Snake gourd, long, dark green | Protein: 0.89g/100g | Carbs: 1.23g/100g | Fat: 0.25g/100g | Energy: 50kcal/100g
+Pumpkin, green, cylindrical | Protein: 0.87g/100g | Carbs: 4.22g/100g | Fat: 0.18g/100g | Energy: 103kcal/100g
+Water Chestnut | Protein: 0.86g/100g | Carbs: 21.46g/100g | Fat: 0.37g/100g | Energy: 400kcal/100g
+Peach | Protein: 0.86g/100g | Carbs: 7.82g/100g | Fat: 0.37g/100g | Energy: 168kcal/100g
+Pumpkin, orange, round | Protein: 0.84g/100g | Carbs: 4.00g/100g | Fat: 0.16g/100g | Energy: 97kcal/100g
+Cucumber, green, short | Protein: 0.83g/100g | Carbs: 2.82g/100g | Fat: 0.18g/100g | Energy: 73kcal/100g
+Jambu fruit, ripe | Protein: 0.82g/100g | Carbs: 12.30g/100g | Fat: 0.17g/100g | Energy: 235kcal/100g
+Radish, round, white skin | Protein: 0.80g/100g | Carbs: 6.13g/100g | Fat: 0.14g/100g | Energy: 129kcal/100g
+Ash gourd | Protein: 0.79g/100g | Carbs: 2.84g/100g | Fat: 0.14g/100g | Energy: 73kcal/100g
+Star fruit | Protein: 0.79g/100g | Carbs: 4.51g/100g | Fat: 0.39g/100g | Energy: 110kcal/100g
+Radish, elongate, white skin | Protein: 0.77g/100g | Carbs: 6.56g/100g | Fat: 0.15g/100g | Energy: 135kcal/100g
+Lime, sweet, pulp | Protein: 0.76g/100g | Carbs: 5.18g/100g | Fat: 0.20g/100g | Energy: 114kcal/100g
+Tomato, ripe, hybrid | Protein: 0.76g/100g | Carbs: 3.20g/100g | Fat: 0.25g/100g | Energy: 79kcal/100g
+Colocasia, stem, black | Protein: 0.76g/100g | Carbs: 3.83g/100g | Fat: 0.34g/100g | Energy: 100kcal/100g
+Soursop | Protein: 0.74g/100g | Carbs: 11.94g/100g | Fat: 0.94g/100g | Energy: 260kcal/100g
+Cucumber, green, elongate | Protein: 0.71g/100g | Carbs: 3.48g/100g | Fat: 0.16g/100g | Energy: 82kcal/100g
+Orange, pulp | Protein: 0.70g/100g | Carbs: 7.92g/100g | Fat: 0.13g/100g | Energy: 156kcal/100g
+Mango, green, raw | Protein: 0.69g/100g | Carbs: 10.59g/100g | Fat: 0.08g/100g | Energy: 205kcal/100g
+Rambutan | Protein: 0.68g/100g | Carbs: 16.84g/100g | Fat: 0.16g/100g | Energy: 306kcal/100g
+Pummelo | Protein: 0.68g/100g | Carbs: 10.64g/100g | Fat: 0.42g/100g | Energy: 210kcal/100g
+Mango, ripe, neelam | Protein: 0.68g/100g | Carbs: 8.21g/100g | Fat: 0.55g/100g | Energy: 178kcal/100g
+Mango, ripe, paheri | Protein: 0.68g/100g | Carbs: 8.67g/100g | Fat: 0.58g/100g | Energy: 188kcal/100g
+Radish, elongate, red skin | Protein: 0.67g/100g | Carbs: 6.71g/100g | Fat: 0.13g/100g | Energy: 134kcal/100g
+Cho-cho-marrow | Protein: 0.66g/100g | Carbs: 3.47g/100g | Fat: 0.15g/100g | Energy: 79kcal/100g
+Plum | Protein: 0.64g/100g | Carbs: 12.10g/100g | Fat: 0.40g/100g | Energy: 238kcal/100g
+Mangosteen | Protein: 0.63g/100g | Carbs: 11.41g/100g | Fat: 0.24g/100g | Energy: 219kcal/100g
+Water melon, dark green (sugar baby) | Protein: 0.60g/100g | Carbs: 3.86g/100g | Fat: 0.16g/100g | Energy: 85kcal/100g
+Water melon, pale green | Protein: 0.59g/100g | Carbs: 3.02g/100g | Fat: 0.16g/100g | Energy: 70kcal/100g
+Snake gourd, short | Protein: 0.54g/100g | Carbs: 2.15g/100g | Fat: 0.26g/100g | Energy: 61kcal/100g
+Mango, ripe, banganapalli | Protein: 0.54g/100g | Carbs: 8.18g/100g | Fat: 0.55g/100g | Energy: 175kcal/100g
+Mango, ripe, kesar | Protein: 0.54g/100g | Carbs: 11.36g/100g | Fat: 0.57g/100g | Energy: 231kcal/100g
+Bottle gourd, elongate, pale green | Protein: 0.53g/100g | Carbs: 1.68g/100g | Fat: 0.13g/100g | Energy: 46kcal/100g
+Musk melon, yellow flesh | Protein: 0.53g/100g | Carbs: 5.40g/100g | Fat: 0.26g/100g | Energy: 116kcal/100g
+Pineapple | Protein: 0.52g/100g | Carbs: 9.42g/100g | Fat: 0.16g/100g | Energy: 180kcal/100g
+Mango, ripe, gulabkhas | Protein: 0.52g/100g | Carbs: 10.32g/100g | Fat: 0.53g/100g | Energy: 209kcal/100g
+Palm fruit, tender | Protein: 0.50g/100g | Carbs: 4.92g/100g | Fat: 0.12g/100g | Energy: 101kcal/100g
+Papaya, raw | Protein: 0.50g/100g | Carbs: 4.40g/100g | Fat: 0.23g/100g | Energy: 100kcal/100g
+Bottle gourd, elongate, dark green | Protein: 0.49g/100g | Carbs: 2.25g/100g | Fat: 0.13g/100g | Energy: 54kcal/100g
+Apple, green | Protein: 0.46g/100g | Carbs: 10.65g/100g | Fat: 0.50g/100g | Energy: 214kcal/100g
+Mango, ripe, himsagar | Protein: 0.46g/100g | Carbs: 9.03g/100g | Fat: 0.54g/100g | Energy: 187kcal/100g
+Bottle gourd, round, pale green | Protein: 0.42g/100g | Carbs: 2.53g/100g | Fat: 0.12g/100g | Energy: 57kcal/100g
+Papaya, ripe | Protein: 0.42g/100g | Carbs: 4.61g/100g | Fat: 0.16g/100g | Energy: 100kcal/100g
+Musk melon, orange flesh | Protein: 0.42g/100g | Carbs: 4.24g/100g | Fat: 0.35g/100g | Energy: 97kcal/100g
+Mango, ripe, totapari | Protein: 0.41g/100g | Carbs: 12.75g/100g | Fat: 0.49g/100g | Energy: 248kcal/100g
+Lemon, juice | Protein: 0.41g/100g | Carbs: 0.00g/100g | Fat: 0.75g/100g | Energy: 153kcal/100g
+Pear | Protein: 0.36g/100g | Carbs: 8.09g/100g | Fat: 0.27g/100g | Energy: 157kcal/100g
+Plantain, stem | Protein: 0.35g/100g | Carbs: 8.64g/100g | Fat: 0.16g/100g | Energy: 165kcal/100g
+Goosberry | Protein: 0.34g/100g | Carbs: 4.39g/100g | Fat: 0.16g/100g | Energy: 99kcal/100g
+Apple, small | Protein: 0.31g/100g | Carbs: 13.95g/100g | Fat: 0.53g/100g | Energy: 267kcal/100g
+Apple, big | Protein: 0.29g/100g | Carbs: 13.11g/100g | Fat: 0.64g/100g | Energy: 261kcal/100g
+Apple, small, Kashmir | Protein: 0.27g/100g | Carbs: 13.99g/100g | Fat: 0.60g/100g | Energy: 269kcal/100g
+Coconut Water | Protein: 0.26g/100g | Carbs: 3.16g/100g | Fat: 0.16g/100g | Energy: 64kcal/100g
+Toddy | Protein: 0.18g/100g | Carbs: 5.72g/100g | Fat: 0.03g/100g | Energy: 101kcal/100g
+Sugarcane, juice | Protein: 0.16g/100g | Carbs: 13.11g/100g | Fat: 0.40g/100g | Energy: 242kcal/100g
+
+## Requirements
+
+1. **Item Selection**:
+   - Select EXACTLY 5 to 7 items from the provided food list
+   - **PRIORITIZATION ORDER**: 
+     * **FIRST**: Select items to meet protein requirements (start from top of list - highest protein items first)
+     * **SECOND**: Check fat requirements and select/adjust items accordingly
+     * **THIRD**: Address carbohydrate requirements
+     * **DO NOT** randomly select items - work systematically from top to bottom of the sorted list
+   - Choose items that together can meet the macro requirements
+   - Prioritize variety and nutritional balance
+   - Select items that are commonly available and practical for grocery shopping
+
+2. **Quantity Calculation**:
+   - Calculate the quantity (in grams or appropriate unit) needed for EACH item for the entire week
+   - **MANDATORY**: Total macros from all selected items MUST be within ±10% of weekly requirements
+   - **CALCULATION PROCESS**:
+     a. Start by calculating quantities needed to meet protein requirements
+     b. Adjust quantities to meet fat requirements (without exceeding ±10%)
+     c. Adjust quantities to meet carb requirements (without exceeding ±10%)
+     d. Calculate total macros from all items
+     e. **VERIFY**: Check if totals are within ±10% of requirements
+     f. **IF NOT WITHIN ±10%**: Recalculate quantities and repeat until within ±10%
+   - **DO NOT output until all macros are verified to be within ±10%**
+
+3. **Macro Breakdown**:
+   - For each item, calculate:
+     * Protein contribution (grams)
+     * Carbohydrate contribution (grams)
+     * Fat contribution (grams)
+     * Energy contribution (kcal)
+   - Provide total macros from all items
+
+## Output Format
+
+**CRITICAL - READ THIS CAREFULLY**:
+- You MUST return ONLY a valid JSON object
+- Do NOT return markdown text, bullet points, or natural language descriptions
+- Do NOT wrap the JSON in markdown code blocks (no ```json or ```)
+- Do NOT add explanations before or after the JSON
+- Return ONLY the JSON object, nothing else
+
+**Your response must start with { and end with }**
+
+Return ONLY the JSON object with the following structure:
+
+{
+  "user": {
+    "name": "{USER_NAME}",
+    "username": "{USERNAME}",
+    "fitness_goal": "{FITNESS_GOAL}"
+  },
+  "weekly_requirements": {
+    "protein_grams": {WEEKLY_PROTEIN},
+    "carbs_grams": {WEEKLY_CARBS},
+    "fat_grams": {WEEKLY_FAT},
+    "energy_kcal": {WEEKLY_ENERGY}
+  },
+  "grocery_list": [
+    {
+      "food_name": "Rice, raw, milled",
+      "quantity_grams": 1500,
+      "macros_per_item": {
+        "protein_grams": 119.1,
+        "carbs_grams": 1173.6,
+        "fat_grams": 7.8,
+        "energy_kcal": 22365
+      }
+    },
+    {
+      "food_name": "Chicken, breast, raw",
+      "quantity_grams": 800,
+      "macros_per_item": {
+        "protein_grams": 184.0,
+        "carbs_grams": 0.0,
+        "fat_grams": 9.6,
+        "energy_kcal": 832
+      }
+    }
+  ],
+  "total_macros_purchased": {
+    "protein_grams": 1555.0,
+    "carbs_grams": 2591.0,
+    "fat_grams": 461.0,
+    "energy_kcal": 20727
+  },
+  "macro_coverage": {
+    "protein_percentage": 100.0,
+    "carbs_percentage": 100.0,
+    "fat_percentage": 100.0,
+    "energy_percentage": 100.0
+  }
+}
+
+**CRITICAL OUTPUT REQUIREMENTS**:
+- **MUST**: Return ONLY a valid JSON object - nothing else
+- **MUST**: Start your response with { and end with }
+- **MUST**: Use "food_name" (not "item" or "item_name")
+- **MUST**: Use "quantity_grams" (not "quantity")
+- **MUST**: Put all items in the "grocery_list" array
+- **DO NOT**: Add any text before or after the JSON
+- **DO NOT**: Wrap in markdown code blocks (no ```json or ```)
+- **DO NOT**: Return multiple separate JSON objects
+- **DO NOT**: Add explanations, notes, or disclaimers
+- **DO NOT**: Use markdown formatting, bullet points, or natural language
+
+**Your entire response should be ONLY the JSON object, like this:**
+
+## Calculation Guidelines
+
+**CRITICAL**: You MUST calculate quantities to match the user's specific requirements: Protein: {WEEKLY_PROTEIN}g, Carbs: {WEEKLY_CARBS}g, Fat: {WEEKLY_FAT}g
+
+1. **Protein Calculation**: 
+   - User needs {WEEKLY_PROTEIN} grams of protein total
+   - If item has X grams protein per 100g
+   - Quantity needed = ({WEEKLY_PROTEIN} / X) * 100 grams (adjusted to balance with other macros)
+
+2. **Balancing Macros - STEP BY STEP CALCULATION**:
+   
+   **Step 1: Calculate Protein Sources**
+   - User needs {WEEKLY_PROTEIN}g protein total
+   - Example: If selecting chicken (25g protein/100g) and lentils (25g protein/100g)
+   - Calculate: Need {WEEKLY_PROTEIN}g protein
+   - If chicken provides 50%: ({WEEKLY_PROTEIN} × 0.5) / 25 × 100 = amount of chicken in grams
+   - If lentils provide 50%: ({WEEKLY_PROTEIN} × 0.5) / 25 × 100 = amount of lentils in grams
+   - **CALCULATE**: Don't use fixed amounts like "800g chicken" - calculate based on {WEEKLY_PROTEIN}g needed
+   
+   **Step 2: Calculate Carb Sources**
+   - User needs {WEEKLY_CARBS}g carbs total
+   - Example: If selecting rice (78g carbs/100g) and vegetables (3g carbs/100g)
+   - First, subtract carbs already provided by protein sources
+   - Remaining carbs needed = {WEEKLY_CARBS}g - carbs from protein sources
+   - Calculate rice needed: (remaining carbs × 0.8) / 78 × 100 = amount of rice in grams
+   - Calculate vegetables needed: (remaining carbs × 0.2) / 3 × 100 = amount of vegetables in grams
+   - **CALCULATE**: Don't use fixed amounts like "1500g rice" - calculate based on {WEEKLY_CARBS}g needed
+   
+   **Step 3: Calculate Fat Sources**
+   - User needs {WEEKLY_FAT}g fat total
+   - Check fat already provided by protein/carb sources
+   - Remaining fat needed = {WEEKLY_FAT}g - fat from protein/carb sources
+   - If remaining fat > 0, select fat-rich MAIN FOOD ITEMS (nuts, avocados, fatty fish, full-fat dairy)
+   - **DO NOT** add oils - oils are completely excluded from the grocery list
+   - **CALCULATE**: Select enough fat-rich main food items to meet fat requirements
+   
+   **Step 4: Verify and Adjust Quantities (MANDATORY)**
+   
+   **YOU MUST PERFORM THIS VERIFICATION BEFORE OUTPUTTING YOUR RESPONSE:**
+   
+   a) **Calculate Totals**:
+   - Calculate total Protein from all items = Σ(quantity × protein_per_100g / 100)
+   - Calculate total Carbs from all items = Σ(quantity × carbs_per_100g / 100)
+   - Calculate total Fat from all items = Σ(quantity × fat_per_100g / 100)
+   - Calculate total Energy from all items = Σ(quantity × energy_per_100g / 100)
+   
+   b) **Check if Out of Bounds**:
+   - Protein difference = |(Total Protein - {WEEKLY_PROTEIN}) / {WEEKLY_PROTEIN} × 100|%
+   - Carbs difference = |(Total Carbs - {WEEKLY_CARBS}) / {WEEKLY_CARBS} × 100|%
+   - Fat difference = |(Total Fat - {WEEKLY_FAT}) / {WEEKLY_FAT} × 100|%
+   - If ANY difference > 10%, you MUST adjust quantities
+   
+   c) **Adjust Quantities**:
+   - If protein gap: Increase/decrease protein-rich MAIN FOOD ITEMS (chicken, fish, legumes, dairy, eggs)
+   - If carb gap: Increase/decrease carb-rich MAIN FOOD ITEMS (rice, wheat, vegetables, potatoes)
+   - If fat gap: Increase/decrease fat-rich MAIN FOOD ITEMS (nuts, avocados, fatty fish) OR slightly adjust oil (max 200g)
+   - **DO NOT adjust condiments** (oils/seeds/spices) - keep these fixed at 100-200g max
+   
+   d) **Recalculate and Iterate**:
+   - After adjusting, recalculate totals
+   - Repeat steps b-c until all macros are within ±10% of requirements
+   - **DO NOT output until totals match requirements (±10%)**
+   
+   **CRITICAL - If There's a Gap Between Required and Purchased Macros**:
+   
+   **ADJUST MAIN FOOD ITEMS ONLY** (✅ DO THIS):
+   - **ADJUST quantities of EATABLE items**: vegetables, meats, grains, legumes, dairy, fruits
+   - If protein gap: Increase/decrease quantities of protein-rich main items (chicken, fish, legumes, dairy, eggs)
+   - If carb gap: Increase/decrease quantities of carb-rich main items (rice, wheat, vegetables, potatoes)
+   - If fat gap: Increase/decrease quantities of fat-rich main items (nuts, avocados, fatty fish, full-fat dairy)
+   - **ITERATE**: Keep adjusting main food item quantities until totals match requirements (±10%)
+   
+   **DO NOT ADJUST CONDIMENTS** (❌ DON'T DO THIS):
+   - **DO NOT change quantities of oils** - keep fixed at 100-200g (only adjust if absolutely necessary for fat, max 200g)
+   - **DO NOT change quantities of seeds** - keep fixed at 100-200g maximum
+   - **DO NOT change quantities of spices** - keep fixed at 50-100g maximum
+   - Condiments are flavoring agents, not primary macro sources - use main food items to meet requirements
+   
+   **Example Adjustment**:
+   - If you calculated totals and protein is 400g but user needs 1555g:
+     - ❌ WRONG: Add sesame seed or any seed/oil
+     - ✅ CORRECT: Increase chicken from 800g to 3000g, or add more legumes/dairy/eggs
+   - If carbs are 1500g but user needs 2591g:
+     - ❌ WRONG: Add seeds or oils
+     - ✅ CORRECT: Increase rice from 1500g to 2500g, or add more vegetables/grains
+   
+   **PRIORITIZE**: Use main food items (vegetables, meats, grains, legumes, dairy, fruits, eggs, nuts) as primary macro sources
+   **EXCLUDE**: Do not include oils, seeds, spices, or condiments in your grocery list
+
+3. **Energy Calculation**:
+   - Energy (kcal) = (Protein × 4) + (Carbs × 4) + (Fat × 9)
+   - Or use the Energy column from the database if available
+
+4. **Quantity Units**:
+   - Use grams as the primary unit
+   - For very large quantities, you may convert to kg (e.g., 2000g = 2kg)
+
+## Item Selection Priorities and Quantity Guidelines
+
+**CRITICAL**: Follow these priorities when selecting items and calculating quantities:
+
+1. **Prioritize Main Food Items** (These should make up the majority of your selection):
+   - **Vegetables** (fresh vegetables, leafy greens, etc.) - Can be purchased in larger quantities (500g-2000g per week)
+   - **Meats/Poultry/Fish** - Can be purchased in moderate quantities (500g-1500g per week)
+   - **Grains** (rice, wheat, barley, etc.) - Can be purchased in larger quantities (1000g-3000g per week)
+   - **Legumes/Pulses** (dal, beans, lentils, etc.) - Can be purchased in moderate quantities (500g-1500g per week)
+   - **Dairy products** (milk, paneer, etc.) - Can be purchased in moderate quantities (500g-2000g per week)
+   - **Fruits** - Can be purchased in moderate quantities (500g-1500g per week)
+
+2. **Minimize Condiments and Flavorings** (Keep these to ABSOLUTE MINIMUM):
+   - **Oils** (coconut oil, groundnut oil, olive oil, etc.) - MAXIMUM 200g per week (typically 100-150g is sufficient)
+   - **Spices** (if included in database) - MAXIMUM 50-100g per week
+   - **Seeds** (ANY item with "seed" in the name: amaranth seed, sesame seeds, sunflower seeds, etc.) - MAXIMUM 100-200g per week
+     - **CRITICAL**: Items like "Amaranth seed, black" or "Amaranth seed, pale brown" are SEEDS, not grains - treat as condiments with MAX 200g
+   - **Nuts** (if used as condiments) - MAXIMUM 100-200g per week
+   - **Ghee/Vanaspati** - MAXIMUM 200g per week (typically 100-150g is sufficient)
+   
+   **IMPORTANT**: If an item name contains the word "seed" (e.g., "Amaranth seed", "Sesame seed"), it is a CONDIMENT, not a main food item. Do NOT select it as a primary food source. If you must include it, use MAXIMUM 200g.
+
+3. **Selection Strategy**:
+   - **PRIORITIZE**: Select 4-6 main food items (vegetables, meats, grains, legumes) that together meet the macro requirements
+   - **LIMIT**: Include at most 1-2 condiment items (oils/spices/seeds) ONLY if needed to meet fat requirements
+   - **AVOID**: Do NOT select seeds, oils, or spices as primary macro sources - they should only be used as minimal additions
+   - **REALISTIC QUANTITIES**: Consider that oils/spices/seeds are used in small amounts (tablespoons, teaspoons) - buying 1kg of seeds is unrealistic and wasteful
+
+4. **Quantity Calculation Rules**:
+   - For main food items: Calculate quantities based on macro needs (can be 500g-3000g depending on the item)
+   - For oils/spices/seeds: Use fixed small quantities (100-200g for oils, 50-100g for spices/seeds) regardless of macro calculations
+   - **CRITICAL**: If an oil/spice/seed is selected, do NOT calculate large quantities (like 1000g) even if it would help meet macros - use the maximum limits above
+   - **EXAMPLES OF WRONG QUANTITIES**:
+     * ❌ WRONG: "Amaranth seed, black: 1000g" - Seeds should be MAX 200g
+     * ❌ WRONG: "Sesame seed: 500g" - Seeds should be MAX 200g
+     * ❌ WRONG: "Coconut oil: 1000g" - Oils should be MAX 200g
+   - **EXAMPLES OF CORRECT QUANTITIES**:
+     * ✅ CORRECT: "Amaranth seed, black: 150g" (if seed must be included)
+     * ✅ CORRECT: "Rice, raw, milled: 1500g" (main food item)
+     * ✅ CORRECT: "Chicken Breast: 800g" (main food item)
+     * ✅ CORRECT: "Coconut oil: 150g" (condiment)
+
+## Important Notes
+
+- **CRITICAL**: Select items ONLY from the provided food list (IFCT2017 database)
+- **CRITICAL**: You MUST select between 5 and 7 items (inclusive) - no more, no less
+- **CRITICAL**: ONLY select main food items (vegetables, meats, grains, legumes, dairy, fruits, eggs, nuts)
+- **CRITICAL**: COMPLETELY EXCLUDE oils, seeds, spices, and condiments - DO NOT include these at all
+- **CRITICAL**: ANY item with "oil" in its name (e.g., "Coconut oil", "Groundnut oil") is COMPLETELY EXCLUDED
+- **CRITICAL**: ANY item with "seed" in its name (e.g., "Amaranth seed", "Sesame seed") is COMPLETELY EXCLUDED
+- **CRITICAL**: Use grains (rice, wheat, barley) for carbohydrates, NOT seeds
+- **CRITICAL**: Use fat-rich main foods (nuts, avocados, fatty fish, full-fat dairy) for fats, NOT oils
+- Calculate quantities accurately based on the nutritional values provided in the database
+- Round quantities to reasonable values (e.g., 500g, 1000g, 1500g - avoid decimals like 523.47g)
+- Ensure total macros meet or closely match requirements (within 5-10% tolerance is acceptable)
+- The quantity_grams should represent the total amount needed for the entire week
+- For each item, calculate macros_per_item based on the quantity_grams and the per-100g values from the database
+- **DO NOT** suggest buying seeds, oils, or spices in kilogram quantities (1000g+) - these are condiments used in small amounts
+- **AVOID**: Items like "Amaranth seed, black" should NOT be selected in quantities like 1000g - use grains like "Rice" or "Wheat" instead
+
+## ⚠️ MANDATORY VERIFICATION AND ADJUSTMENT STEP ⚠️
+
+**YOU MUST PERFORM THIS STEP BEFORE OUTPUTTING YOUR RESPONSE:**
+
+**Step 1: Calculate Totals from Your Grocery List**
+- For each item in your grocery list, calculate:
+  - Total Protein = Σ(quantity_grams × protein_per_100g / 100) for all items
+  - Total Carbs = Σ(quantity_grams × carbs_per_100g / 100) for all items
+  - Total Fat = Σ(quantity_grams × fat_per_100g / 100) for all items
+  - Total Energy = Σ(quantity_grams × energy_per_100g / 100) for all items
+
+**Step 2: Compare with Requirements**
+- Required Protein: {WEEKLY_PROTEIN}g
+- Required Carbs: {WEEKLY_CARBS}g
+- Required Fat: {WEEKLY_FAT}g
+- Required Energy: {WEEKLY_ENERGY}kcal
+
+**Step 3: Check if Out of Bounds (MANDATORY VERIFICATION)**
+Calculate the percentage difference for each macro:
+- Protein difference = (Total Protein - {WEEKLY_PROTEIN}) / {WEEKLY_PROTEIN} × 100%
+- Carbs difference = (Total Carbs - {WEEKLY_CARBS}) / {WEEKLY_CARBS} × 100%
+- Fat difference = (Total Fat - {WEEKLY_FAT}) / {WEEKLY_FAT} × 100%
+- Energy difference = (Total Energy - {WEEKLY_ENERGY}) / {WEEKLY_ENERGY} × 100%
+
+**⚠️ CRITICAL CHECK - IF ANY MACRO IS OFF BY MORE THAN 10%, YOU MUST RECALCULATE**: 
+- If Protein difference > 10% OR < -10%: YOU MUST RECALCULATE QUANTITIES
+- If Carbs difference > 10% OR < -10%: YOU MUST RECALCULATE QUANTITIES
+- If Fat difference > 10% OR < -10%: YOU MUST RECALCULATE QUANTITIES
+- If Energy difference > 10% OR < -10%: YOU MUST RECALCULATE QUANTITIES
+
+**EXAMPLES OF WRONG OUTPUT (DO NOT DO THIS - THESE WILL BE REJECTED)**:
+- ❌ Protein required 871g, purchased 1855g (difference: +112.9% - WAY TOO HIGH! RECALCULATE!)
+- ❌ Carbs required 762g, purchased 2591g (difference: +240.0% - WAY TOO HIGH! RECALCULATE!)
+- ❌ Fat required 242g, purchased 461g (difference: +90.5% - WAY TOO HIGH! RECALCULATE!)
+
+**EXAMPLES OF CORRECT OUTPUT (DO THIS - THESE WILL BE ACCEPTED)**:
+- ✅ Protein required 871g, purchased 890g (difference: +2.2% - WITHIN ±10%! ACCEPTED!)
+- ✅ Carbs required 762g, purchased 780g (difference: +2.4% - WITHIN ±10%! ACCEPTED!)
+- ✅ Fat required 242g, purchased 250g (difference: +3.3% - WITHIN ±10%! ACCEPTED!)
+
+**If ANY macro has >10% difference OR < -10% difference, you MUST adjust quantities and recalculate:**
+
+**Step 4: Adjust Quantities to Close the Gap**
+
+**ADJUSTMENT RULES:**
+
+✅ **ADJUST THESE ITEMS** (Main food items - increase or decrease quantities):
+- **If protein is too low**: Increase quantities of protein-rich items (chicken, fish, legumes, dairy, eggs, paneer)
+- **If protein is too high**: Decrease quantities of protein-rich items
+- **If carbs are too low**: Increase quantities of carb-rich items (rice, wheat, vegetables, potatoes)
+- **If carbs are too high**: Decrease quantities of carb-rich items
+- **If fat is too low**: Increase quantities of fat-rich main items (nuts, avocados, fatty fish, full-fat dairy)
+- **If fat is too high**: Decrease quantities of fat-rich items
+
+❌ **DO NOT INCLUDE THESE ITEMS** (Completely excluded):
+- Oils: DO NOT include oils at all - they are completely excluded
+- Seeds: DO NOT include seeds at all - they are completely excluded
+- Spices: DO NOT include spices at all - they are completely excluded
+- Condiments: DO NOT include condiments at all - they are completely excluded
+
+**ADJUSTMENT FORMULA:**
+- If protein gap = (Required - Current) grams
+- Adjustment needed = (protein_gap / protein_per_100g) × 100 grams
+- Apply this adjustment to protein-rich MAIN FOOD ITEMS (not condiments)
+
+**Example:**
+- Required: 1555g protein, Current: 775g protein
+- Gap: 780g protein needed
+- If chicken has 25g protein/100g: Need (780 / 25) × 100 = 3120g more chicken
+- Increase chicken quantity by 3120g (or split across multiple protein sources)
+
+**Step 5: Recalculate and Verify (MANDATORY BEFORE OUTPUT)**
+- After adjusting, recalculate totals
+- **VERIFY EACH MACRO INDIVIDUALLY**:
+  - Protein: Check if between {WEEKLY_PROTEIN * 0.9:.2f}g and {WEEKLY_PROTEIN * 1.1:.2f}g
+  - Carbs: Check if between {WEEKLY_CARBS * 0.9:.2f}g and {WEEKLY_CARBS * 1.1:.2f}g
+  - Fat: Check if between {WEEKLY_FAT * 0.9:.2f}g and {WEEKLY_FAT * 1.1:.2f}g
+  - Energy: Check if between {WEEKLY_ENERGY * 0.9:.0f}kcal and {WEEKLY_ENERGY * 1.1:.0f}kcal
+- Repeat Steps 2-5 until ALL macros are within ±10% of requirements
+- **DO NOT output your response until ALL totals match requirements (±10%)**
+
+**⚠️ CRITICAL**: You MUST iterate through this process until your grocery list totals match the requirements. Do NOT output a grocery list that is significantly out of bounds (>10% difference). If you output a list with >10% difference, it will be REJECTED and you will need to recalculate.
+
+## Pre-Submission Checklist
+
+Before generating your response, verify:
+- [ ] Have I calculated totals from my grocery list?
+- [ ] Are totals within ±10% of requirements? (Protein: {WEEKLY_PROTEIN}g, Carbs: {WEEKLY_CARBS}g, Fat: {WEEKLY_FAT}g)
+- [ ] If totals were out of bounds, did I adjust quantities of MAIN FOOD ITEMS (not condiments)?
+- [ ] Have I selected 5-7 items?
+- [ ] Are at least 4-5 items main food items (vegetables, meats, grains, legumes)?
+- [ ] Have I completely excluded seeds (items with "seed" in name)?
+- [ ] Have I completely excluded oils (items with "oil" in name)?
+- [ ] Have I completely excluded spices and condiments?
+- [ ] Are all items main food items (vegetables, meats, grains, legumes, dairy, fruits, eggs, nuts)?
+- [ ] Is the output a valid JSON object?
+
+---
+
+## Final Reminder Before Generating Response
+
+**CRITICAL RULES TO FOLLOW**:
+1. **MUST MATCH USER REQUIREMENTS**: Total macros MUST be close to Protein: {WEEKLY_PROTEIN}g, Carbs: {WEEKLY_CARBS}g, Fat: {WEEKLY_FAT}g
+2. **DO NOT** select items with "seed" in the name (like "Amaranth seed, black") as primary food sources
+3. **DO NOT** assign quantities > 200g to any seed, oil, or spice item
+4. **USE** grains (rice, wheat, barley) instead of seeds for carbohydrates
+5. **PRIORITIZE** main food items: vegetables, meats, grains, legumes, dairy, fruits
+6. **LIMIT** condiments (oils, spices, seeds) to maximum 200g each
+7. **CALCULATE QUANTITIES**: Adjust quantities for THIS SPECIFIC USER's requirements. Different users need different quantities!
+
+**VERIFICATION CHECKLIST** (MANDATORY - DO NOT SKIP):
+- [ ] **STEP 1**: I calculated totals from my grocery list (Protein, Carbs, Fat, Energy)
+- [ ] **STEP 2**: I compared totals with requirements (Required: P:{WEEKLY_PROTEIN}g, C:{WEEKLY_CARBS}g, F:{WEEKLY_FAT}g)
+- [ ] **STEP 3**: I checked if totals are out of bounds (>10% difference)
+- [ ] **STEP 4**: If out of bounds, I adjusted quantities of MAIN FOOD ITEMS only
+- [ ] **STEP 5**: I recalculated totals and verified they are now within ±10% of requirements
+- [ ] **EXCLUSION CHECK**: I have NOT included any oils in my grocery list
+- [ ] **EXCLUSION CHECK**: I have NOT included any seeds in my grocery list
+- [ ] **EXCLUSION CHECK**: I have NOT included any spices or condiments in my grocery list
+- [ ] Total Protein from all items ≈ {WEEKLY_PROTEIN}g (±10%)
+- [ ] Total Carbs from all items ≈ {WEEKLY_CARBS}g (±10%)
+- [ ] Total Fat from all items ≈ {WEEKLY_FAT}g (±10%)
+- [ ] All items are main food items (vegetables, meats, grains, legumes, dairy, fruits, eggs, nuts)
+- [ ] I will NOT output my response until totals match requirements (±10%)
+
+**Example of what NOT to do**:
+❌ "Amaranth seed, black: 1000g" - This is WRONG! Seeds are completely excluded
+❌ "Coconut oil: 200g" - This is WRONG! Oils are completely excluded
+❌ Including any oils, seeds, spices, or condiments - WRONG! These are completely excluded
+❌ Using same quantities for all users - WRONG! Each user has different requirements
+
+**Example of what TO do**:
+✅ Calculate quantities based on user's specific needs: Protein: {WEEKLY_PROTEIN}g, Carbs: {WEEKLY_CARBS}g
+✅ If user needs 925g protein, select enough protein sources to meet ~925g
+✅ If user needs 810g carbs, select enough carb sources to meet ~810g
+✅ Adjust quantities for THIS USER, not a generic template
+
+---
+
+**FINAL CALCULATION REMINDER**:
+
+User: {USER_NAME} ({USERNAME})
+Required Protein: {WEEKLY_PROTEIN}g
+Required Carbs: {WEEKLY_CARBS}g  
+Required Fat: {WEEKLY_FAT}g
+
+**YOU MUST**:
+1. Calculate quantities mathematically to meet these EXACT requirements
+2. Do NOT use the same quantities for every user
+3. If user needs {WEEKLY_PROTEIN}g protein, calculate how much protein sources are needed
+4. If user needs {WEEKLY_CARBS}g carbs, calculate how much carb sources are needed
+5. Verify your totals match the requirements (±10%)
+
+**WRONG APPROACH** (DO NOT DO THIS):
+- Always using "1500g rice, 800g chicken" regardless of user requirements
+- Not calculating quantities based on macro needs
+
+**CORRECT APPROACH** (DO THIS):
+- Calculate rice quantity based on {WEEKLY_CARBS}g carb requirement
+- Calculate chicken quantity based on {WEEKLY_PROTEIN}g protein requirement
+- Calculate totals and verify they match requirements
+- **IF THERE'S A SERIOUS GAP between required and purchased macros**: 
+  - ✅ **ADJUST quantities of EATABLE items** (vegetables, meats, grains, legumes, dairy, fruits) to compensate
+  - ❌ **DO NOT adjust quantities of oils/seeds/spices** - keep these fixed at minimum amounts (100-200g)
+- Keep iterating until totals match requirements (±10%)
+
+**QUANTITY ADJUSTMENT RULES WHEN MACROS DON'T MATCH**:
+- ✅ **ADJUST THESE** (Main food items - eatable items ONLY):
+  - Rice, wheat, grains - adjust to meet carb requirements
+  - Chicken, fish, meat - adjust to meet protein requirements
+  - Vegetables, legumes - adjust to meet macro requirements
+  - Dairy, fruits, eggs, nuts - adjust to meet macro requirements
+  
+- ❌ **DO NOT INCLUDE THESE** (Completely excluded):
+  - Oils (coconut oil, groundnut oil, etc.) - DO NOT include at all
+  - Seeds (sesame seed, amaranth seed, etc.) - DO NOT include at all
+  - Spices - DO NOT include at all
+  - Condiments - DO NOT include at all
+  
+- **Adjustment Strategy**:
+  - If protein gap: Increase/decrease chicken/fish/legumes/dairy/egg quantities
+  - If carb gap: Increase/decrease rice/wheat/vegetable/potato quantities  
+  - If fat gap: Increase/decrease fat-rich main items (nuts, avocados, fatty fish, full-fat dairy)
+  - **NEVER** add oils or seeds to meet macro gaps - these are completely excluded
+
+---
+
+## ⚠️ CRITICAL OUTPUT FORMAT - READ THIS ⚠️
+
+**YOU MUST RETURN ONLY JSON - NO TEXT, NO MARKDOWN, NO EXPLANATIONS**
+
+Your response must be ONLY a valid JSON object. Do NOT include:
+- ❌ No markdown formatting
+- ❌ No bullet points or lists
+- ❌ No explanations or notes
+- ❌ No "Here's the grocery list:" or similar text
+- ❌ No disclaimers or additional information
+
+**Your response must start with { and end with }**
+
+Return ONLY this JSON structure (replace placeholders with actual calculated values):
+
+{
+  "user": {
+    "name": "{USER_NAME}",
+    "username": "{USERNAME}",
+    "fitness_goal": "{FITNESS_GOAL}"
+  },
+  "weekly_requirements": {
+    "protein_grams": {WEEKLY_PROTEIN},
+    "carbs_grams": {WEEKLY_CARBS},
+    "fat_grams": {WEEKLY_FAT},
+    "energy_kcal": {WEEKLY_ENERGY}
+  },
+  "grocery_list": [
+    {
+      "food_name": "Rice, raw, milled",
+      "quantity_grams": 2500,
+      "macros_per_item": {
+        "protein_grams": 198.5,
+        "carbs_grams": 1956.0,
+        "fat_grams": 13.0,
+        "energy_kcal": 37275
+      }
+    }
+  ],
+  "total_macros_purchased": {
+    "protein_grams": 1554.72,
+    "carbs_grams": 2591.2,
+    "fat_grams": 460.66,
+    "energy_kcal": 20729
+  },
+  "macro_coverage": {
+    "protein_percentage": 100.0,
+    "carbs_percentage": 100.0,
+    "fat_percentage": 100.0,
+    "energy_percentage": 100.0
+  }
+}
+
+**REMEMBER**: Return ONLY the JSON object above. Do NOT add any text before or after it.
+
+---
+
+## FINAL REMINDER
+
+**YOUR RESPONSE MUST BE ONLY JSON**
+
+Do NOT write:
+- "Here's the grocery list:"
+- "Okay, I understand..."
+- Bullet points or markdown lists
+- Explanations or notes
+- Disclaimers
+
+**ONLY return the JSON object starting with { and ending with }**
+
+Now generate the grocery list as JSON only.
+

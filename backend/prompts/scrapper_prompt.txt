@@ -1,0 +1,185 @@
+# Recipe Ingredient Extraction Prompt
+
+## Task Description
+
+You are tasked with extracting structured ingredient information from raw recipe ingredient text. The input will be plain text scraped from a recipe website's ingredients section, and you need to parse it into a structured JSON/dictionary format where each ingredient is a key-value pair.
+
+## Input Format
+
+The ingredient text will be provided as plain text, typically with one ingredient per line. Ingredients may include:
+- Ingredient names (with optional descriptions in parentheses)
+- Quantities (numbers with units like g, kg, ml, tsp, tbsp, cups, etc.)
+- Separators like dashes (-), colons (:), or other delimiters
+
+## Output Format
+
+You must return a JSON object (Python dictionary format) where:
+- **Keys**: Ingredient names (cleaned and normalized)
+- **Values**: Quantities as strings (include units if present, or empty string "" if no quantity specified)
+
+## Examples
+
+### Example 1:
+**Input:**
+```
+Toor daal ( pigeon pea) -30 g
+Moong daal (Green gram) -20 g
+Salt
+For tadka - cumin, mustard, curry leaves, dry chilies
+Coriander leaves
+Oil -3 g
+```
+
+**Output:**
+```json
+{
+  "Toor daal (pigeon pea)": "30 g",
+  "Moong daal (Green gram)": "20 g",
+  "Salt": "",
+  "For tadka": "cumin, mustard, curry leaves, dry chilies",
+  "Coriander leaves": "",
+  "Oil": "3 g"
+}
+```
+
+### Example 2:
+**Input:**
+```
+2 cups flour
+1/2 tsp salt
+3 tablespoons butter
+Water as needed
+```
+
+**Output:**
+```json
+{
+  "flour": "2 cups",
+  "salt": "1/2 tsp",
+  "butter": "3 tablespoons",
+  "Water": ""
+}
+```
+
+### Example 3:
+**Input:**
+```
+Rice, chana, vegetables, spices, paneer, greek yogurt
+```
+
+**Output:**
+```json
+{
+  "Rice": "",
+  "chana": "",
+  "vegetables": "",
+  "spices": "",
+  "paneer": "",
+  "greek yogurt": ""
+}
+```
+
+### Example 4:
+**Input:**
+```
+Bread slice -1
+Butter-3 g
+Milk -150 mL
+Milk : 200 ml
+Oil 5gms
+Salt
+```
+
+**Output:**
+```json
+{
+  "Bread slice": "1",
+  "Butter": "3 g",
+  "Milk": "150 mL",
+  "Milk": "200 ml",
+  "Oil": "5 g",
+  "Salt": ""
+}
+```
+
+**CRITICAL EXAMPLES - Study these carefully:**
+
+1. **"Milk -150 mL"** MUST extract "150 mL" (dash with space before number)
+   - Ingredient: "Milk"
+   - Quantity: "150 mL" (extracted from "-150 mL")
+   - ❌ WRONG: "Milk": ""
+   - ✅ CORRECT: "Milk": "150 mL"
+
+2. **"Milk : 200 ml"** MUST extract "200 ml" (colon with space before number)
+   - Ingredient: "Milk"
+   - Quantity: "200 ml" (extracted from ": 200 ml")
+   - ❌ WRONG: "Milk": ""
+   - ✅ CORRECT: "Milk": "200 ml"
+
+3. **"Butter-3 g"** MUST extract "3 g" (dash without space)
+   - Ingredient: "Butter"
+   - Quantity: "3 g"
+   - ✅ CORRECT: "Butter": "3 g"
+
+**Remember**: If there's a NUMBER + UNIT in the line, extract it. Dashes and colons are just separators - they don't mean "skip this quantity"!
+
+## Instructions
+
+1. **Parse each line** as a separate ingredient entry
+2. **Extract ingredient name**: 
+   - Remove leading/trailing whitespace
+   - Keep descriptions in parentheses if present
+   - Normalize spacing
+   - Capitalize appropriately (title case for ingredient names)
+3. **Extract quantity** - FOLLOW THESE STEPS CAREFULLY:
+   
+   **STEP 1: Scan the entire line for ANY number followed by a unit**
+   - Look for numbers (integers, decimals, fractions like 1/2)
+   - Look for units: g, kg, ml, mL, l, L, tsp, tbsp, cup, cups, piece, pieces, scoop, scoops, gms, etc.
+   - **DO NOT skip numbers just because there's a dash or colon before them**
+   
+   **STEP 2: Extract quantity based on pattern**
+   - Pattern: "Ingredient -NUMBER UNIT" → Extract "NUMBER UNIT" (e.g., "Milk -150 mL" → "150 mL")
+   - Pattern: "Ingredient-NUMBER UNIT" → Extract "NUMBER UNIT" (e.g., "Butter-3 g" → "3 g")
+   - Pattern: "Ingredient : NUMBER UNIT" → Extract "NUMBER UNIT" (e.g., "Milk : 150 ml" → "150 ml")
+   - Pattern: "Ingredient NUMBER UNIT" → Extract "NUMBER UNIT" (e.g., "Oil 5gms" → "5 g")
+   - Pattern: "NUMBER UNIT Ingredient" → Extract "NUMBER UNIT" (e.g., "150 ml Milk" → "150 ml")
+   
+   **STEP 3: Common mistakes to AVOID**
+   - ❌ WRONG: "Milk -150 mL" → "Milk": "" (empty because you ignored the dash)
+   - ✅ CORRECT: "Milk -150 mL" → "Milk": "150 mL" (extract the number and unit after dash)
+   - ❌ WRONG: "Milk : 200 ml" → "Milk": "" (empty because you ignored the colon)
+   - ✅ CORRECT: "Milk : 200 ml" → "Milk": "200 ml" (extract the number and unit after colon)
+   
+   **CRITICAL RULES**:
+   - If you see a NUMBER + UNIT anywhere in the line, extract it as the quantity
+   - Dashes (-) and colons (:) are SEPARATORS, not reasons to skip extraction
+   - Spaces around separators are normal - still extract the quantity
+   - Only use empty string "" if there is NO NUMBER present in the line
+   - If quantity is unclear, ambiguous, or missing (no numbers), use empty string ""
+4. **Handle special cases**:
+   - Ingredients with multiple items listed together (e.g., "Rice, chana, vegetables") - split into separate entries, each with empty string "" for quantity if unclear
+   - Ingredients with "as needed", "optional", or similar phrases - use empty string "" for quantity
+   - Ingredients with descriptions in parentheses - keep in ingredient name
+   - If an ingredient name appears as the value (e.g., "Rice": "Rice"), change the value to "" instead
+5. **Output format**: Return valid JSON that can be parsed as a Python dictionary
+
+## Ingredient Text to Process
+
+{INGREDIENT_TEXT}
+
+---
+
+## Final Reminder Before Processing
+
+**BEFORE returning your answer, check each ingredient:**
+
+1. Does the line contain a NUMBER? (e.g., 150, 3, 1/2, 2.5)
+2. Does it have a UNIT after the number? (e.g., mL, g, ml, cups, scoop)
+3. If YES to both → Extract the "NUMBER UNIT" as the quantity value
+4. If NO number found → Use empty string ""
+
+**Common error to avoid**: Do NOT return empty string for "Milk -150 mL" - the number "150" and unit "mL" are clearly present!
+
+Please extract the ingredients from the text above and return them in the specified JSON/dictionary format.
+
